@@ -6,9 +6,23 @@ import { WinzQuoteSection } from "@/shared/components/winzquote";
 import Link from "next/link";
 import { BlogCard } from "@/shared/components/blogCard";
 import { seoBlogs } from "@/utils/seoBlogs";
+import { StoryHighlights } from "@/shared/components/storyHighlights";
+import { highlightGroups } from "@/utils/workPosts";
 export default function Home() {
   return (
     <div className="font-roboto  ">
+      {highlightGroups.length > 0 && (
+      <section
+        aria-label="Our recent work"
+        className="border-b border-gray-200 bg-white px-5 py-3 sm:px-8 lg:px-12"
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <StoryHighlights highlights={highlightGroups} moreHref="/our-work/" />
+          </div>
+        </div>
+      </section>
+      )}
       <div
         className="relative overflow-hidden bg-cover bg-center min-h-[70vh] lg:min-h-screen"
         style={{
@@ -21,10 +35,10 @@ export default function Home() {
         <div className="relative z-10 flex flex-col gap-10 px-6 py-16 sm:px-10 lg:flex-row lg:items-center lg:px-16 lg:min-h-screen">
           {/* Heading */}
           <div className="text-white">
-            <h1 className="text-lg font-bold uppercase tracking-[0.15em] text-white/80 sm:text-2xl">
+            <h1 className="sr-only">
               House &amp; Furniture Movers in Waikato, Auckland &amp; Bay of Plenty
             </h1>
-            <p className="mt-4 text-4xl font-bold sm:text-6xl lg:text-8xl">
+            <p className="text-4xl font-bold sm:text-6xl lg:text-8xl">
               Moving made
             </p>
             <p className="text-4xl font-bold text-primary sm:text-6xl lg:text-8xl">

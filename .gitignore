@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 .next
+# raw client photos (optimised copies go to public/work/)
+/incoming-photos/

@@ -54,7 +54,7 @@ const PrivacyPolicyComponent = () => {
             </p>
 
             <p className="mt-6 text-xs text-white/60 sm:text-sm">
-              Last updated: 15 August 2026
+              Last updated: 1 December 2026
             </p>
           </div>
         </div>
@@ -78,6 +78,7 @@ const PrivacyPolicyComponent = () => {
                   { id: "marketing", label: "Marketing Emails" },
                   { id: "sharing", label: "Who Receives Information" },
                   { id: "cookies", label: "Cookies" },
+                  { id: "likes", label: "Likes & Sharing" },
                   { id: "security", label: "Security" },
                   { id: "rights", label: "Your Privacy Rights" },
                   { id: "contact", label: "Contact Us" },
@@ -274,6 +275,14 @@ const PrivacyPolicyComponent = () => {
                   submissions to our business email address.
                 </p>
 
+                <h3>Google (Firebase)</h3>
+
+                <p>
+                  We use Google Firebase (Cloud Firestore) to store the like
+                  counts shown on our &ldquo;Our Work&rdquo; pages. It does not receive
+                  your enquiry details. See &ldquo;Likes &amp; Sharing&rdquo; below.
+                </p>
+
                 <p>
                   Your information may therefore be processed outside New
                   Zealand by third-party service providers.
@@ -332,10 +341,95 @@ const PrivacyPolicyComponent = () => {
                   website may process technical information as part of providing
                   their services.
                 </p>
+
+                <p>
+                  If you like a post on our &ldquo;Our Work&rdquo; pages, we save the post
+                  you liked in your browser&apos;s local storage (not a
+                  cookie). See &ldquo;Likes &amp; Sharing&rdquo; below.
+                </p>
+              </section>
+
+              <section id="likes" className="scroll-mt-8 pt-8">
+                <h2>8. Likes &amp; Sharing</h2>
+
+                <p>
+                  Our &ldquo;Our Work&rdquo; pages show photos and videos of recent moves
+                  and let you like a post and share it. You do not need an
+                  account, and we do not ask for your name or email to use
+                  these features.
+                </p>
+
+                <h3>Likes</h3>
+
+                <p>
+                  When you open a post, or a highlight story, the page
+                  requests the current like counts from Google Firebase (Cloud
+                  Firestore). When you press the like button, your browser
+                  sends a request that adds one to (or, if you unlike, removes
+                  one from) the counter for that post.
+                </p>
+
+                <p>
+                  The only things stored in the database are a post identifier
+                  and the total number of likes for it. We do not store your
+                  name, email address, account details or any identifier that
+                  links a like to you, so like counts are not personal
+                  information about you.
+                </p>
+
+                <h3>Remembering your likes on your device</h3>
+
+                <p>
+                  To keep the heart filled in and to stop you liking the same
+                  post twice, your browser keeps a list of the post identifiers
+                  you have liked in its local storage on your own device. This
+                  list is not sent to us. You can remove it at any time by
+                  clearing the site data for our website in your browser
+                  settings.
+                </p>
+
+                <h3>Technical information sent to Google</h3>
+
+                <p>
+                  Like any web request, the request to Google includes
+                  technical information such as your IP address and browser
+                  type, which Google uses to deliver and secure the service.
+                  We do not collect or store this information ourselves or use
+                  it to identify visitors. Google processes it under its own
+                  terms and privacy policy (see{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    policies.google.com/privacy
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    href="https://firebase.google.com/support/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    firebase.google.com/support/privacy
+                  </a>
+                  ). Our database is located in Sydney, Australia, and Google
+                  may process data outside New Zealand.
+                </p>
+
+                <h3>Sharing and calling</h3>
+
+                <p>
+                  The share buttons copy a link or open WhatsApp, Facebook or
+                  your device&apos;s share options. Once you leave our website,
+                  that service&apos;s own privacy policy applies. We may
+                  record that a like, share or call button was pressed as a
+                  simple event through our website tag manager, without your
+                  name or contact details.
+                </p>
               </section>
 
               <section id="security" className="scroll-mt-8 pt-8">
-                <h2>8. Security</h2>
+                <h2>9. Security</h2>
 
                 <p>
                   We take reasonable steps to protect personal information
@@ -350,7 +444,7 @@ const PrivacyPolicyComponent = () => {
               </section>
 
               <section id="rights" className="scroll-mt-8 pt-8">
-                <h2>9. Your Privacy Rights</h2>
+                <h2>10. Your Privacy Rights</h2>
 
                 <h3>Access</h3>
 
@@ -384,7 +478,7 @@ const PrivacyPolicyComponent = () => {
               </section>
 
               <section className="scroll-mt-8 pt-8">
-                <h2>10. Children's Privacy</h2>
+                <h2>11. Children's Privacy</h2>
 
                 <p>
                   Our services and website are not specifically directed at
@@ -394,7 +488,7 @@ const PrivacyPolicyComponent = () => {
               </section>
 
               <section className="scroll-mt-8 pt-8">
-                <h2>11. Changes to This Privacy Policy</h2>
+                <h2>12. Changes to This Privacy Policy</h2>
 
                 <p>
                   We may update this Privacy Policy from time to time to reflect

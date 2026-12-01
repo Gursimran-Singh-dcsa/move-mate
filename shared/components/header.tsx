@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GetQuoteButton } from "./getQuoteButton";
 import { triggerEvent } from "@/utils/gtm";
+import { workPosts } from "@/utils/workPosts";
 import { PhoneLink } from "./phoneLink";
 import { EmailLink, SocialLink } from "./socialLink";
 
@@ -129,6 +130,7 @@ export default function Header() {
       { href: "/", label: "Home" },
       { href: "/about-us/", label: "About Us" },
       { href: "/services/", label: "Services" },
+      ...(workPosts.length ? [{ href: "/our-work/", label: "Our Work" }] : []),
       { href: "/blog/", label: "Blogs" },
       { href: "/contact/", label: "Contact Us" },
     ],
