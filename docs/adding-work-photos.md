@@ -246,7 +246,7 @@ Check:
 - [ ] Phone width (use the browser dev tools): circles scroll sideways and
   "View all" stays at the right.
 - [ ] Number plates, house numbers and so on are unreadable in every photo.
-- [ ] The like heart toggles (counts show once a post has 5 or more likes).
+- [ ] The like heart toggles and the number shows next to it (hidden at 0).
 
 Type check and lint your changes:
 

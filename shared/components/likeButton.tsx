@@ -13,7 +13,7 @@ import {
 type LikeButtonProps = {
   /** Stable id for the post: lowercase letters, digits, hyphens. */
   postId: string;
-  /** Hide the number until it reaches this (a lone "1" looks empty). */
+  /** Hide the number below this many likes (1 = show any count above zero). */
   minCountToShow?: number;
   /** Preview only: fake starting count used while Firebase isn't configured. */
   demoSeed?: number;
@@ -22,7 +22,7 @@ type LikeButtonProps = {
 
 export function LikeButton({
   postId,
-  minCountToShow = 5,
+  minCountToShow = 1,
   demoSeed,
   className = "",
 }: LikeButtonProps) {
