@@ -7,6 +7,17 @@ import { buildVCard } from "@/utils/contactCard";
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
+const shareTitle = "Save Move Mate Relocations NZ to your phone";
+const shareDescription =
+  "Scan the QR code with your phone camera to save our contact details in one tap.";
+const shareImage = {
+  url: `${bp}/contact-qr-share.png`,
+  width: 1200,
+  height: 630,
+  alt: "QR code to save Move Mate Relocations NZ to your phone contacts",
+  type: "image/png",
+};
+
 export const metadata: Metadata = {
   title: "Save Our Contact",
   description:
@@ -14,6 +25,21 @@ export const metadata: Metadata = {
   alternates: { canonical: "/save-contact/" },
   // A utility page for flyers and business cards, not something to rank.
   robots: { index: false, follow: true },
+  openGraph: {
+    title: shareTitle,
+    description: shareDescription,
+    url: "/save-contact/",
+    siteName: "Move Mate Relocations NZ",
+    type: "website",
+    locale: "en_NZ",
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description: shareDescription,
+    images: [{ url: shareImage.url, alt: shareImage.alt }],
+  },
 };
 
 export default async function SaveContactPage() {
