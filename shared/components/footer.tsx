@@ -235,7 +235,7 @@ const Footer = () => {
                     eventName="contact_qr_click"
                     eventData={{ position: "footer" }}
                     ariaLabel="Save Move Mate Relocations NZ to your phone contacts. Opens the QR code page."
-                    className="block shrink-0 rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm transition hover:shadow-md hover:ring-2 hover:ring-primary/40"
+                    className="block shrink-0 cursor-pointer rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm transition hover:shadow-md hover:ring-2 hover:ring-primary/40"
                   >
                     <Image
                       src={`${bp}/contact-qr.png`}
@@ -246,7 +246,14 @@ const Footer = () => {
                     />
                   </TrackedLink>
                   <div className="text-sm">
-                    <p className="font-extrabold text-primary">Save our contact</p>
+                    <TrackedLink
+                      href="/save-contact/"
+                      eventName="contact_qr_click"
+                      eventData={{ position: "footer_text" }}
+                      className="cursor-pointer font-extrabold text-primary hover:underline"
+                    >
+                      Save our contact
+                    </TrackedLink>
                     <p className="mt-1 text-gray-600">
                       Tap the code to add us to your phone contacts.
                     </p>
