@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PhoneLink } from "./phoneLink";
 import { SocialLink } from "./socialLink";
+import { TrackedLink } from "./trackedLink";
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -225,6 +226,31 @@ const Footer = () => {
                   <span className="text-primary text-sm italic">
                     Moving New Zealand with care.
                   </span>
+                </div>
+
+                {/* Save contact: the QR itself is the link (and is scannable) */}
+                <div className="flex items-center gap-4 pt-1">
+                  <TrackedLink
+                    href="/save-contact/"
+                    eventName="contact_qr_click"
+                    eventData={{ position: "footer" }}
+                    ariaLabel="Save Move Mate Relocations NZ to your phone contacts. Opens the QR code page."
+                    className="block shrink-0 rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm transition hover:shadow-md hover:ring-2 hover:ring-primary/40"
+                  >
+                    <Image
+                      src={`${bp}/contact-qr.png`}
+                      alt="QR code: scan to save Move Mate Relocations NZ to your phone contacts"
+                      width={96}
+                      height={96}
+                      className="h-24 w-24"
+                    />
+                  </TrackedLink>
+                  <div className="text-sm">
+                    <p className="font-extrabold text-primary">Save our contact</p>
+                    <p className="mt-1 text-gray-600">
+                      Tap the code to add us to your phone contacts.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Legal */}
