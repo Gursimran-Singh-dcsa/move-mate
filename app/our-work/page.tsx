@@ -121,8 +121,17 @@ export default function OurWorkPage() {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   {p.video && (
-                    <span aria-label="Video" className="absolute right-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white">
-                      ▶ Video
+                    <span
+                      aria-label="Video"
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-12 w-12 fill-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z" />
+                      </svg>
                     </span>
                   )}
                   <span className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-transparent p-2 text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 sm:text-sm">
