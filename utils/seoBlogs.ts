@@ -16,6 +16,9 @@ export type SeoBlog = {
   gallery?: Array<{ src: string; alt: string; caption: string }>;
   title: string;
   description: string;
+  /** Search-result title/description (page <title> and meta). Falls back to title/description. */
+  metaTitle?: string;
+  metaDescription?: string;
   intro: string;
   planningTitle: string;
   planningPoints: string[];
@@ -158,6 +161,9 @@ export const seoBlogs: SeoBlog[] = [
     image: "/house_relocation.jpeg",
     imageAlt: "Movers carrying furniture during a Hamilton house relocation",
     title: "Hamilton Furniture Movers: Reliable Local and Intercity Relocation",
+    metaTitle: "Hamilton Furniture Movers & Removalists | Free Quote",
+    metaDescription:
+      "Hamilton furniture movers and removalists from Move Mate. Careful house, single-item and intercity moves with fixed, upfront pricing. Get a free quote today.",
     description:
       "Discover how Move Mate Relocations supports Hamilton families and businesses with careful furniture moving, packing, and stress-free delivery.",
     intro:
@@ -195,6 +201,9 @@ export const seoBlogs: SeoBlog[] = [
     image: "/furniture_removalists.jpeg",
     imageAlt: "Furniture removalists loading a truck in Tauranga",
     title: "Tauranga Furniture Movers: Safe, Affordable, and On-Time Service",
+    metaTitle: "Tauranga Furniture Movers & Removalists | Free Quote",
+    metaDescription:
+      "Tauranga furniture movers and removalists. Safe, on-time home and office moves, including Auckland and Hamilton to Tauranga. Get a free quote from Move Mate.",
     description:
       "Looking for Tauranga furniture movers? Learn how our team handles home and office relocations with secure transport and flexible scheduling.",
     intro:
@@ -231,6 +240,9 @@ export const seoBlogs: SeoBlog[] = [
     image: "/single_item_movers.jpeg",
     imageAlt: "Movers handling a single large item in Huntly",
     title: "Huntly Furniture Movers: Trusted Moving Support for Every Home",
+    metaTitle: "Huntly Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Local Huntly movers and removalists, just up the road in Te Kauwhata. House, furniture and single-item moves with clear pricing. Call or get a free quote.",
     description:
       "Need Huntly furniture movers you can rely on? Explore our approach to careful loading, transport, and setup for a smooth moving day.",
     intro:
@@ -267,6 +279,9 @@ export const seoBlogs: SeoBlog[] = [
     image: "/office_relocation.jpeg",
     imageAlt: "Office relocation team moving equipment in Auckland",
     title: "Auckland Furniture Movers: Professional Solutions for Busy Moves",
+    metaTitle: "Auckland Furniture Movers & Removalists | Free Quote",
+    metaDescription:
+      "Auckland furniture movers and removalists for homes, offices and single items, plus Auckland to Waikato and Tauranga moves. Get a free Move Mate quote.",
     description:
       "Move Mate Relocations helps Auckland customers relocate homes, offices, and single furniture items with efficient logistics and friendly service.",
     intro:

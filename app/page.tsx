@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { GetACallback } from "@/shared/components/getACallback";
 import { Services } from "@/shared/components/services";
 import { Statistics } from "@/shared/components/statistics";
@@ -8,6 +9,15 @@ import { BlogCard } from "@/shared/components/blogCard";
 import { seoBlogs } from "@/utils/seoBlogs";
 import { StoryHighlights } from "@/shared/components/storyHighlights";
 import { highlightGroups } from "@/utils/workPosts";
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Movers & Removalists Waikato | Huntly, Te Kauwhata | Move Mate",
+  },
+  description:
+    "Move Mate Relocations: trusted movers and removalists based in Te Kauwhata. House, furniture, office and single-item moves across Waikato, Auckland and Tauranga. Free quote.",
+};
+
 export default function Home() {
   return (
     <div className="font-roboto  ">

@@ -25,8 +25,8 @@ export async function generateMetadata(
   }
 
   return {
-    title: blog.title,
-    description: blog.description,
+    title: blog.metaTitle ? { absolute: blog.metaTitle } : blog.title,
+    description: blog.metaDescription ?? blog.description,
     keywords: Array.from(
       new Set([
         blog.keyword,
@@ -37,16 +37,16 @@ export async function generateMetadata(
       ]),
     ),
     openGraph: {
-      title: blog.title,
-      description: blog.description,
+      title: blog.metaTitle ?? blog.title,
+      description: blog.metaDescription ?? blog.description,
       type: "article",
       locale: "en_NZ",
       images: [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${blog.image}`],
     },
     twitter: {
       card: "summary_large_image",
-      title: blog.title,
-      description: blog.description,
+      title: blog.metaTitle ?? blog.title,
+      description: blog.metaDescription ?? blog.description,
     },
   };
 }

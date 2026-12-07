@@ -3,9 +3,9 @@ import { items } from "@/utils/serviceItems";
 import Image from "next/image";
 import Link from "next/link";
 export const metadata: Metadata = {
-  title: "Moving & Relocation Services",
+  title: "Movers & Removalists in Waikato, Auckland & Tauranga",
   description:
-    "Explore professional house, office, warehouse, intercity, single item and furniture relocation services from Move Mate Relocations NZ.",
+    "House, furniture, office, warehouse, intercity and single-item movers and removalists across Waikato, Auckland and Tauranga. See our services and get a free quote.",
   openGraph: {
     title: "Moving & Relocation Services | Move Mate NZ",
     description:
