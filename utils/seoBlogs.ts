@@ -14,6 +14,8 @@ export type SeoBlog = {
   sections?: Array<{ heading: string; paragraphs: string[] }>;
   /** Extra photos shown inside the article. */
   gallery?: Array<{ src: string; alt: string; caption: string }>;
+  /** Publish date (YYYY-MM-DD). Blogs are listed newest first. */
+  date: string;
   title: string;
   description: string;
   /** Search-result title/description (page <title> and meta). Falls back to title/description. */
@@ -27,9 +29,10 @@ export type SeoBlog = {
   faq: Array<{ question: string; answer: string }>;
 };
 
-export const seoBlogs: SeoBlog[] = [
+const blogEntries: SeoBlog[] = [
   {
     slug: "4-bedroom-house-move-mokau-to-waikura-valley",
+    date: "2026-11-23",
     keyword: "4 bedroom house movers Mokau",
     city: "Mokau",
     image: "/blog/4-bedroom-house-move-mokau-to-waikura-valley-crew-loading-in-rain.jpeg",
@@ -156,6 +159,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "hamilton-furniture-movers",
+    date: "2026-09-06",
     keyword: "Hamilton furniture movers",
     city: "Hamilton",
     image: "/house_relocation.jpeg",
@@ -196,6 +200,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "tauranga-furniture-movers",
+    date: "2026-09-06",
     keyword: "Tauranga furniture movers",
     city: "Tauranga",
     image: "/furniture_removalists.jpeg",
@@ -235,6 +240,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "huntly-furniture-movers",
+    date: "2026-09-06",
     keyword: "Huntly furniture movers",
     city: "Huntly",
     image: "/single_item_movers.jpeg",
@@ -274,6 +280,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "auckland-furniture-movers",
+    date: "2026-09-06",
     keyword: "Auckland furniture movers",
     city: "Auckland",
     image: "/office_relocation.jpeg",
@@ -313,6 +320,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "te-kauwhata-movers-and-removalists",
+    date: "2026-12-07",
     keyword: "Te Kauwhata movers",
     keywords: [
       "Te Kauwhata removalists",
@@ -362,6 +370,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "taupiri-movers-and-removalists",
+    date: "2026-12-07",
     keyword: "Taupiri movers",
     keywords: [
       "Taupiri removalists",
@@ -411,6 +420,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "putaruru-movers-and-removalists",
+    date: "2026-12-07",
     keyword: "Putaruru movers",
     keywords: [
       "Putaruru removalists",
@@ -460,6 +470,7 @@ export const seoBlogs: SeoBlog[] = [
   },
   {
     slug: "ngaruawahia-movers-and-removalists",
+    date: "2026-12-07",
     keyword: "Ngaruawahia movers",
     keywords: [
       "Ngaruawahia removalists",
@@ -508,6 +519,11 @@ export const seoBlogs: SeoBlog[] = [
     ],
   },
 ];
+
+/** Newest first; entries with the same date keep the order they are listed in. */
+export const seoBlogs: SeoBlog[] = [...blogEntries].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
 export const seoBlogBySlug = new Map(seoBlogs.map((item) => [item.slug, item]));
 
