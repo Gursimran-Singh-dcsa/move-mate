@@ -360,6 +360,153 @@ export const seoBlogs: SeoBlog[] = [
       },
     ],
   },
+  {
+    slug: "taupiri-movers-and-removalists",
+    keyword: "Taupiri movers",
+    keywords: [
+      "Taupiri removalists",
+      "Taupiri moving company",
+      "Taupiri house movers",
+    ],
+    city: "Taupiri",
+    image: "/house_relocation.jpeg",
+    imageAlt: "Movers carrying furniture during a house move near Taupiri",
+    title: "Taupiri Movers & Removalists: Careful, Clearly Priced Moves",
+    metaTitle: "Taupiri Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Taupiri movers and removalists. House, furniture and single-item moves with clear pricing and careful handling. Call or get a free quote from Move Mate.",
+    description:
+      "Looking for Taupiri movers and removalists? Move Mate handles house, furniture and single-item moves in and out of Taupiri with care.",
+    intro:
+      "Taupiri sits between Huntly and Hamilton, so moves here are often short hops along the Waikato or longer trips north and south. We plan each one around your access, timing and the items being moved, and keep the price clear from the start.",
+    planningTitle: "How we plan Taupiri moves",
+    planningPoints: [
+      "A quick inventory and a check of access, driveways and parking at both addresses before we quote.",
+      "Careful wrapping and secure tie-down so furniture arrives in the condition it left.",
+      "Flexible start times that work around work, school and settlement dates.",
+    ],
+    checklistTitle: "Taupiri move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including narrow or steep driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Taupiri?",
+        answer:
+          "Yes. We move households and furniture in and out of Taupiri, including trips to Huntly, Hamilton and Auckland.",
+      },
+      {
+        question: "Do you move more than just houses?",
+        answer:
+          "Yes. We also handle single large items, furniture, offices and warehouses, as well as longer intercity moves.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "putaruru-movers-and-removalists",
+    keyword: "Putaruru movers",
+    keywords: [
+      "Putaruru removalists",
+      "Putaruru moving company",
+      "Putaruru house movers",
+    ],
+    city: "Putaruru",
+    image: "/intercity_relocation.jpeg",
+    imageAlt: "Movers loading a truck for a move out of Putaruru",
+    title: "Putaruru Movers & Removalists: Careful, Clearly Priced Moves",
+    metaTitle: "Putaruru Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Putaruru movers and removalists. House, furniture and single-item moves with clear pricing and careful handling. Call or get a free quote from Move Mate.",
+    description:
+      "Looking for Putaruru movers and removalists? Move Mate handles house, furniture and single-item moves from Putaruru, locally and over longer distances.",
+    intro:
+      "Putaruru moves often involve longer distances to Hamilton, Tauranga or further afield, as well as rural and lifestyle properties. We plan the route, loading order and timing so your furniture arrives safely and on schedule.",
+    planningTitle: "How we plan Putaruru moves",
+    planningPoints: [
+      "A quick inventory and a check of rural or lifestyle-block access, driveways and parking before we quote.",
+      "Secure loading order and tie-down for longer trips, so furniture arrives in the condition it left.",
+      "Flexible start times that work around work, school and settlement dates.",
+    ],
+    checklistTitle: "Putaruru move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including narrow or steep driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Putaruru?",
+        answer:
+          "Yes. We move households and furniture in and out of Putaruru, including trips to Hamilton, Tauranga and Auckland.",
+      },
+      {
+        question: "Do you move more than just houses?",
+        answer:
+          "Yes. We also handle single large items, furniture, offices and warehouses, as well as longer intercity moves.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "ngaruawahia-movers-and-removalists",
+    keyword: "Ngaruawahia movers",
+    keywords: [
+      "Ngaruawahia removalists",
+      "Ngaruawahia moving company",
+      "Ngaruawahia house movers",
+    ],
+    city: "Ngaruawahia",
+    image: "/furniture_removalists.jpeg",
+    imageAlt: "Furniture removalists loading a truck for a move in Ngaruawahia",
+    title: "Ngaruawahia Movers & Removalists: Careful, Clearly Priced Moves",
+    metaTitle: "Ngaruawahia Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Ngaruawahia movers and removalists. House, furniture and single-item moves with clear pricing and careful handling. Call or get a free quote from Move Mate.",
+    description:
+      "Looking for Ngaruawahia movers and removalists? Move Mate handles house, furniture and single-item moves in and out of Ngaruawahia with care.",
+    intro:
+      "Ngaruawahia is a short drive from Hamilton and Huntly, and we regularly plan moves in and out of town. We look at access, timing and the items being moved, and keep the price clear from the start.",
+    planningTitle: "How we plan Ngaruawahia moves",
+    planningPoints: [
+      "A quick inventory and a check of access, driveways and parking at both addresses before we quote.",
+      "Careful wrapping and secure tie-down so furniture arrives in the condition it left.",
+      "Flexible start times that work around work, school and settlement dates.",
+    ],
+    checklistTitle: "Ngaruawahia move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including narrow or steep driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Ngaruawahia?",
+        answer:
+          "Yes. We move households and furniture in and out of Ngaruawahia, including trips to Hamilton, Huntly and Auckland.",
+      },
+      {
+        question: "Do you move more than just houses?",
+        answer:
+          "Yes. We also handle single large items, furniture, offices and warehouses, as well as longer intercity moves.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
 ];
 
 export const seoBlogBySlug = new Map(seoBlogs.map((item) => [item.slug, item]));
