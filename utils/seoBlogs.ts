@@ -311,6 +311,55 @@ export const seoBlogs: SeoBlog[] = [
       },
     ],
   },
+  {
+    slug: "te-kauwhata-movers-and-removalists",
+    keyword: "Te Kauwhata movers",
+    keywords: [
+      "Te Kauwhata removalists",
+      "Te Kauwhata moving company",
+      "Te Kauwhata house movers",
+    ],
+    city: "Te Kauwhata",
+    image: "/house_relocation.jpeg",
+    imageAlt: "Movers carrying furniture during a house move in Te Kauwhata",
+    title: "Te Kauwhata Movers & Removalists: Local Help for Every Move",
+    metaTitle: "Te Kauwhata Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Te Kauwhata movers and removalists based right here in town. House, furniture and single-item moves with clear pricing. Call or get a free quote.",
+    description:
+      "Looking for Te Kauwhata movers and removalists? Move Mate is based in Te Kauwhata and handles house, furniture and single-item moves with care.",
+    intro:
+      "Move Mate Relocations is based in Te Kauwhata, so moving locally or leaving the district is something we plan for every week. Whether you are moving within town, heading to Hamilton or Auckland, or arriving in the area, we keep pricing clear and the day running to time.",
+    planningTitle: "How we plan Te Kauwhata moves",
+    planningPoints: [
+      "A quick inventory and a look at access, driveways and rural or lifestyle-block properties before we quote.",
+      "Careful wrapping and secure tie-down so furniture arrives in the condition it left.",
+      "Flexible start times that work around work, school and settlement dates.",
+    ],
+    checklistTitle: "Te Kauwhata move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including gravel or steep driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Are you local to Te Kauwhata?",
+        answer:
+          "Yes. Our base is in Te Kauwhata, so we are close by for quotes and short local moves.",
+      },
+      {
+        question: "Do you move more than just houses?",
+        answer:
+          "Yes. We also handle single large items, furniture, offices and warehouses, as well as longer intercity moves.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
 ];
 
 export const seoBlogBySlug = new Map(seoBlogs.map((item) => [item.slug, item]));
