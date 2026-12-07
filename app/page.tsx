@@ -12,10 +12,10 @@ import { highlightGroups } from "@/utils/workPosts";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Movers & Removalists Waikato | Huntly, Te Kauwhata | Move Mate",
+      "Movers & Removalists New Zealand | Free Quote | Move Mate",
   },
   description:
-    "Move Mate Relocations: trusted movers and removalists based in Te Kauwhata. House, furniture, office and single-item moves across Waikato, Auckland and Tauranga. Free quote.",
+    "Move Mate Relocations: trusted movers and removalists. House, furniture, office, warehouse and single-item moves across New Zealand. Get a free quote today.",
 };
 
 export default function Home() {

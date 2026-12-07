@@ -8,7 +8,7 @@ const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata: Metadata = {
   title: "Contact Movers & Removalists | Get a Free Quote",
   description:
-    "Contact Move Mate, Te Kauwhata movers and removalists serving Waikato, Auckland and Tauranga. Call +64 27 855 5700, email or request a callback for a free quote.",
+    "Contact Move Mate, trusted movers and removalists across New Zealand. Call +64 27 855 5700, email or request a callback for a free quote.",
 
   openGraph: {
     title: "Contact Move Mate Relocations NZ",

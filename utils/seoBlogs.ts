@@ -242,7 +242,7 @@ export const seoBlogs: SeoBlog[] = [
     title: "Huntly Furniture Movers: Trusted Moving Support for Every Home",
     metaTitle: "Huntly Movers & Removalists | Free Quote - Move Mate",
     metaDescription:
-      "Local Huntly movers and removalists, just up the road in Te Kauwhata. House, furniture and single-item moves with clear pricing. Call or get a free quote.",
+      "Huntly movers and removalists you can rely on. House, furniture and single-item moves with clear pricing. Call or get a free quote.",
     description:
       "Need Huntly furniture movers you can rely on? Explore our approach to careful loading, transport, and setup for a smooth moving day.",
     intro:
