@@ -41,12 +41,35 @@ export async function generateMetadata(
       description: blog.metaDescription ?? blog.description,
       type: "article",
       locale: "en_NZ",
-      images: [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${blog.image}`],
+      url: blogPath(blog.slug),
+      siteName: "Move Mate Relocations NZ",
+      publishedTime: blog.date,
+      images: blog.ogImage
+        ? [
+            {
+              url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${blog.ogImage}`,
+              width: 1200,
+              height: 630,
+              alt: blog.imageAlt,
+              type: "image/jpeg",
+            },
+          ]
+        : [`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${blog.image}`],
     },
     twitter: {
       card: "summary_large_image",
       title: blog.metaTitle ?? blog.title,
       description: blog.metaDescription ?? blog.description,
+      ...(blog.ogImage
+        ? {
+            images: [
+              {
+                url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${blog.ogImage}`,
+                alt: blog.imageAlt,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }
@@ -69,7 +92,8 @@ export default async function SeoBlogDetailPage(
     "@type": "BlogPosting",
     headline: blog.title,
     description: blog.description,
-    image: [blog.image, ...(blog.gallery?.map((g) => g.src) ?? [])].map(
+    datePublished: blog.date,
+    image: [blog.ogImage ?? blog.image, blog.image, ...(blog.gallery?.map((g) => g.src) ?? [])].map(
       (src) => `${SITE_URL}${bp}${src}`,
     ),
     mainEntityOfPage: `${SITE_URL}${bp}${blogPath(blog.slug)}`,

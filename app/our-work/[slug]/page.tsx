@@ -3,10 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CallUsButton } from "@/shared/components/callUsButton";
 import { WorkPostCard } from "@/shared/components/workPostCard";
+import { BUSINESS } from "@/utils/business";
 import { SITE_URL } from "@/utils/seoBlogs";
 import {
   workMetaDescription,
   workOgImage,
+  tripOf,
+  workKeywords,
   workPath,
   workPostBySlug,
   workPosts,
@@ -27,12 +30,30 @@ export async function generateMetadata(
   const post = workPostBySlug.get(slug);
   if (!post) return { title: "Our Work" };
   const description = workMetaDescription(post);
+  const keywords = workKeywords(post);
   const og = { url: `${bp}${workOgImage(post)}`, width: 1200, height: 630, alt: post.alt, type: "image/jpeg" };
   return {
     // `absolute` skips the site title template so the whole 60 characters are ours.
     title: { absolute: post.shortTitle },
     description,
-    alternates: { canonical: workPath(post.slug) },
+    // Page-level keywords replace the site-wide generic list (which names towns this job never touched).
+    keywords,
+    alternates: {
+      canonical: workPath(post.slug),
+      languages: { "en-NZ": workPath(post.slug) },
+    },
+    // Allow large image previews and full snippets in Google results and Discover.
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       title: post.shortTitle,
       description,
@@ -40,6 +61,9 @@ export async function generateMetadata(
       siteName: "Move Mate Relocations NZ",
       type: "article",
       publishedTime: post.date,
+      section: "Our Work",
+      tags: keywords,
+      authors: ["Move Mate Relocations NZ"],
       locale: "en_NZ",
       images: [og],
       ...(post.video
@@ -65,9 +89,36 @@ export default async function WorkPostPage(props: PageProps<"/our-work/[slug]">)
   if (!post) notFound();
 
   const url = `${SITE_URL}${bp}${workPath(post.slug)}`;
+  const trip = tripOf(post);
+  const keywords = workKeywords(post);
+  const business = { "@id": `${BUSINESS.url}#business` };
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: post.shortTitle,
+        description: workMetaDescription(post),
+        inLanguage: "en-NZ",
+        datePublished: post.date,
+        keywords: keywords.join(", "),
+        isPartOf: { "@id": `${BUSINESS.url}#website` },
+        publisher: business,
+        about: { "@id": `${url}#service` },
+        primaryImageOfPage: { "@id": `${url}#image` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        // Ties this job to the trip's places, so the business can surface for those locations.
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: `${trip.label} removals`,
+        serviceType: trip.serviceType,
+        provider: business,
+        areaServed: trip.areas.map((name) => ({ "@type": "Place", name })),
+      },
       {
         "@type": "ImageObject",
         "@id": `${url}#image`,
@@ -75,9 +126,12 @@ export default async function WorkPostPage(props: PageProps<"/our-work/[slug]">)
         name: post.title,
         caption: post.alt,
         description: post.caption,
+        keywords: keywords.join(", "),
         contentLocation: { "@type": "Place", name: post.location },
         uploadDate: post.date,
-        creator: { "@type": "Organization", name: "Move Mate Relocations NZ" },
+        creator: business,
+        copyrightHolder: business,
+        creditText: BUSINESS.name,
       },
       ...(post.video
         ? [
@@ -86,15 +140,18 @@ export default async function WorkPostPage(props: PageProps<"/our-work/[slug]">)
               "@id": `${url}#video`,
               name: post.title,
               description: post.caption,
+              keywords: keywords.join(", "),
               thumbnailUrl: `${SITE_URL}${bp}${post.image}`,
               contentUrl: `${SITE_URL}${bp}${post.video.src}`,
               uploadDate: post.date,
               duration: `PT${Math.round(post.video.durationSec)}S`,
+              creator: business,
             },
           ]
         : []),
       {
         "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${bp}/` },
           { "@type": "ListItem", position: 2, name: "Our Work", item: `${SITE_URL}${bp}/our-work/` },

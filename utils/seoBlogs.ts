@@ -14,6 +14,11 @@ export type SeoBlog = {
   sections?: Array<{ heading: string; paragraphs: string[] }>;
   /** Extra photos shown inside the article. */
   gallery?: Array<{ src: string; alt: string; caption: string }>;
+  /**
+   * Social share image (1200x630) used for Open Graph/Twitter. Made with
+   * scripts/make-blog-share-image.mjs. Falls back to `image` when not set.
+   */
+  ogImage?: string;
   /** Publish date (YYYY-MM-DD). Blogs are listed newest first. */
   date: string;
   title: string;
@@ -30,6 +35,327 @@ export type SeoBlog = {
 };
 
 const blogEntries: SeoBlog[] = [
+  {
+    slug: "hamilton-to-taupo-movers",
+    date: "2026-12-10",
+    keyword: "Hamilton to Taupo movers",
+    city: "Taupo",
+    image: "/work/hamilton-to-taupo-move-truck-at-the-property.webp",
+    imageAlt: "Move Mate Relocations truck with the tail lift down beside a house in Hamilton before a move to Taupo",
+    imagePosition: "50% 45%",
+    ogImage: "/blog/og/hamilton-to-taupo-movers.jpg",
+    keywords: [
+      "Hamilton to Taupo movers",
+      "Hamilton to Taupo removalists",
+      "Hamilton to Taupo furniture movers",
+      "Hamilton to Taupo house movers",
+      "Hamilton to Taupo removals",
+      "Taupo movers and removalists",
+      "moving from Hamilton to Taupo",
+      "Hamilton to Taupo moving company",
+      "Taupo furniture removals",
+      "house movers Hamilton",
+      "two man removal team Waikato",
+      "intercity movers Waikato to Taupo",
+      "Hamilton to Taupo moving cost",
+      "Taupo removalists",
+    ],
+    title: "Hamilton to Taupo Movers: A Day on the Road with Our Two-Person Crew",
+    metaTitle: "Hamilton to Taupo Movers & Removalists | Move Mate",
+    description: "The story of a recent Hamilton to Taupo move: how our two-person crew loaded, strapped and drove a household south through Cambridge, Tirau and Tokoroa.",
+    metaDescription: "Moving from Hamilton to Taupo? See how our two-person crew loaded, strapped and drove a household south via Cambridge, Tirau and Tokoroa.",
+    intro: "It starts the same way every time: a truck backed onto a driveway in Hamilton, the tail lift lowered, and a long drive south to Taupo ahead. In early December our two-person crew took on exactly that run. Here is how a Hamilton to Taupo move works from the first box to the last strap, and what to expect if you are planning one.",
+    stats: [
+      {
+        label: "Route",
+        value: "Hamilton to Taupo",
+      },
+      {
+        label: "Crew",
+        value: "2 movers",
+      },
+      {
+        label: "Truck",
+        value: "Tail lift + load rails",
+      },
+      {
+        label: "Via",
+        value: "Cambridge, Tirau, Tokoroa",
+      },
+      {
+        label: "When",
+        value: "December 2026",
+      },
+    ],
+    sections: [
+      {
+        heading: "Hamilton to Taupo: where the move started",
+        paragraphs: [
+          "The day began in Hamilton, with our truck parked beside the house and the tail lift lowered, ready to load. Two of us, one truck and a household that needed to make the trip south to Taupo, around 150 kilometres away.",
+          "This load was a good mix of what people really move: black wicker outdoor furniture, stacked chairs, white panels and a chest of drawers, plus bags, boxes and a hand trolley to help get it all out the door.",
+        ],
+      },
+      {
+        heading: "Loading with two people: the tail lift and the hand trolley",
+        paragraphs: [
+          "A two-person crew makes sense when the right equipment does the heavy lifting. The tail lift takes bulky pieces from the ground up to the truck bed without anyone carrying them up a ramp, and the hand trolley moves boxes, bags and drawers in a few trips instead of dozens.",
+          "Large, awkward items such as outdoor furniture go in first against the front wall, with moving blankets between pieces so wicker and finishes are not rubbed during the drive. Boxes and softer items fill the gaps on top.",
+        ],
+      },
+      {
+        heading: "Strapped to the rails, not just stacked",
+        paragraphs: [
+          "Every layer was tied off with orange ratchet straps along the load rails inside the truck. Straps stop a load shifting on corners and hills, and on a run that includes long highway stretches and a few climbs, that matters more than people expect.",
+          "If you are comparing Hamilton to Taupo removalists, ask how the load is secured. Rails and straps are the difference between a load that arrives where it was stacked and one that has moved around for two hours.",
+        ],
+      },
+      {
+        heading: "The road to Taupo: Cambridge, Tirau, Putaruru and Tokoroa",
+        paragraphs: [
+          "From Hamilton the route heads south through Tamahere, Cambridge and Karapiro, then on through Tirau, Putaruru and Tokoroa and past Kinleith, Atiamuri and Oruanui, before the road reaches Taupo and the lake.",
+          "That is mostly state highway driving, so a loaded truck is slower than a car. Most drivers plan on about two hours for the trip in a car. Add loading, unloading and breaks and a Hamilton to Taupo move is a full-day job.",
+        ],
+      },
+      {
+        heading: "Why a local crew suits a Hamilton to Taupo move",
+        paragraphs: [
+          "One crew loads in Hamilton, drives the route and unloads in Taupo, so the people who know where everything is packed are the same people who carry it in at the other end.",
+          "We quote on volume, distance and access, so you get a clear price before the truck arrives.",
+        ],
+      },
+      {
+        heading: "Moving on the Hamilton to Taupo route?",
+        paragraphs: [
+          "We are based in Te Kauwhata and move households around Hamilton, Rototuna, Huntly, Auckland, Mokau and beyond, and the Taupo run is one of the longer routes on our map. If your pick-up or drop-off is somewhere along the way, such as Cambridge, Tirau, Putaruru or Tokoroa, tell us when you ask for a quote.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/work/hamilton-to-taupo-move-route-map.webp",
+        alt: "Satellite map of the driving route from Hamilton to Taupo, passing Cambridge, Tirau, Putaruru and Tokoroa",
+        caption: "The route: Hamilton south through Cambridge, Tirau, Putaruru and Tokoroa to Taupo. Map: Google Maps.",
+      },
+      {
+        src: "/work/hamilton-to-taupo-move-truck-loaded-and-ready.webp",
+        alt: "Rear of a moving truck loaded with bags, a white chest of drawers, furniture and a hand trolley for a Hamilton to Taupo move",
+        caption: "Loaded in Hamilton: bags, drawers, furniture and the hand trolley packed tight.",
+      },
+      {
+        src: "/work/hamilton-to-taupo-move-outdoor-furniture-strapped-in.webp",
+        alt: "Black wicker outdoor furniture, chairs and white panels strapped down inside a moving truck for a Hamilton to Taupo move",
+        caption: "Outdoor furniture, chairs and panels strapped in for the road to Taupo.",
+      },
+      {
+        src: "/work/hamilton-to-taupo-move-load-secured-to-the-rails.webp",
+        alt: "Inside a moving truck: wicker furniture, boxes and white panels held with orange ratchet straps along the load rails",
+        caption: "Ratchet straps along the load rails keep everything where it was stacked.",
+      },
+    ],
+    planningTitle: "How to plan a Hamilton to Taupo move",
+    planningPoints: [
+      "Book early for Fridays, weekends and school holidays so you get the day you want.",
+      "Measure large items such as outdoor sets and wardrobes against doorways and stairs at both ends.",
+      "Tell us about access in Hamilton and Taupo: steep driveways, narrow streets, gates, stairs or lifts.",
+      "Pack small, loose items in boxes or bags so the tail lift and trolley can move them in fewer trips.",
+      "Allow for highway traffic and roadworks between Cambridge and Tokoroa, and keep your phone handy on the day.",
+    ],
+    checklistTitle: "Hamilton to Taupo moving day checklist",
+    checklistItems: [
+      "Keep keys, documents, medication and valuables with you, not in the truck.",
+      "Label boxes by room so unloading in Taupo is quick.",
+      "Empty and defrost the freezer and disconnect appliances the day before.",
+      "Clear a path from the door to the truck at both ends.",
+      "Confirm the pick-up time and your new Taupo address with the crew.",
+    ],
+    faq: [
+      {
+        question: "Do you do Hamilton to Taupo moves?",
+        answer: "Yes. Our crew moves households between Hamilton and Taupo, loading in Hamilton and unloading at your Taupo address. If your pick-up or drop-off is along the way, such as Cambridge, Tirau, Putaruru or Tokoroa, tell us and we will quote for it.",
+      },
+      {
+        question: "How long does a Hamilton to Taupo move take?",
+        answer: "Taupo is around 150 kilometres from Hamilton, which most drivers plan as about two hours in a car. A loaded truck is slower, and loading and unloading take time at each end, so plan for a full day.",
+      },
+      {
+        question: "How many movers will I need?",
+        answer: "Crew size depends on volume, stairs and access. Our recent Hamilton to Taupo move was handled by a two-person crew with a tail lift truck, a hand trolley and ratchet straps.",
+      },
+      {
+        question: "Can you move outdoor furniture and appliances?",
+        answer: "Yes. Our recent Taupo load included wicker outdoor furniture, chairs, panels, a chest of drawers, bags and boxes, all packed with blankets and strapped in place for the drive.",
+      },
+      {
+        question: "How do I get a quote for a Hamilton to Taupo move?",
+        answer: "Call us, email us or use the quote form with your Hamilton pick-up and Taupo drop-off addresses and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "hamilton-to-kawhia-movers",
+    date: "2026-12-10",
+    keyword: "Hamilton to Kawhia movers",
+    city: "Kawhia",
+    image: "/work/hamilton-to-kawhia-move-truck-parked-on-the-lawn.webp",
+    imageAlt: "Move Mate Relocations truck parked on a lawn with the tail lift down before a Hamilton to Kāwhia move",
+    imagePosition: "50% 68%",
+    ogImage: "/blog/og/hamilton-to-kawhia-movers.jpg",
+    keywords: [
+      "Hamilton to Kawhia movers",
+      "Hamilton to Kāwhia movers",
+      "Hamilton to Kawhia removalists",
+      "Kāwhia removalists",
+      "Kawhia movers and removalists",
+      "Hamilton to Kawhia furniture movers",
+      "Hamilton to Kawhia house movers",
+      "moving from Hamilton to Kawhia",
+      "Hamilton to Kawhia removals",
+      "furniture removals Kawhia",
+      "coastal removals Waikato",
+      "rural removalists Waikato",
+      "house movers Hamilton",
+      "Kāwhia moving company",
+    ],
+    title: "Hamilton to Kāwhia Movers: Boxes, Fishing Rods and an 81 km Run to the Harbour",
+    metaTitle: "Hamilton to Kāwhia Movers & Removalists | Move Mate",
+    description: "The story of a recent Hamilton to Kāwhia move: cartons, fishing rods, gym gear and a hand trolley loaded in Hamilton, then 81 kilometres out to the west-coast harbour.",
+    metaDescription: "Moving from Hamilton to Kāwhia? See how our crew loaded a truck and made the 81 km run via Pirongia and Ōpārau, with the route and job photos.",
+    intro: "Kāwhia is a small harbourside township on the west coast, and getting a household there means leaving Hamilton behind and heading out through rural Waikato. In December our crew did exactly that: a truck full of cartons, fishing rods, appliances and gym gear, 81 kilometres from Hamilton to Kāwhia. This is how the move went, and what to know if you are planning your own.",
+    stats: [
+      {
+        label: "Route",
+        value: "Hamilton to Kāwhia",
+      },
+      {
+        label: "Distance",
+        value: "81 km",
+      },
+      {
+        label: "Drive (car)",
+        value: "About 1 hr 27 min",
+      },
+      {
+        label: "Via",
+        value: "Pirongia, Ōpārau",
+      },
+      {
+        label: "Loaded",
+        value: "Boxes, appliances, fishing gear",
+      },
+      {
+        label: "When",
+        value: "December 2026",
+      },
+    ],
+    sections: [
+      {
+        heading: "Hamilton to Kāwhia: a run out to the coast",
+        paragraphs: [
+          "Google Maps put the trip at 81 kilometres and about an hour and twenty-seven minutes by car. The route leaves Hamilton through Pirongia, carries on along the rural road past Puketotara and Ōpārau, and ends at Kāwhia on the harbour.",
+          "A loaded truck takes longer than a car, and the last stretch is quiet rural road, so it pays to plan the route before you leave.",
+        ],
+      },
+      {
+        heading: "Loading in Hamilton: a narrow driveway and a tail lift",
+        paragraphs: [
+          "Not every pick-up has room for a truck at the door. This one was down a narrow driveway between a wooden fence and mature trees, with the truck at the end of the drive and the tail lift lowered. Cartons were stacked on the lift and brought up to the truck bed without being carried up a ramp.",
+          "Check access with your movers early. Gates, overhanging branches and tight turns are easy to deal with when they are planned for.",
+        ],
+      },
+      {
+        heading: "What went into the truck",
+        paragraphs: [
+          "The load was classic household: stacked cartons of every size, a slow cooker, a fan, a spirit level, fishing rods and a cross trainer, plus the hand trolley that does a lot of the work on moving day.",
+          "Cartons were packed in around the roller track on the truck floor, the rods were kept along the side wall and heavier items stayed low. Straps hung on the rails, ready to tie everything off before the drive.",
+        ],
+      },
+      {
+        heading: "The road to Kāwhia",
+        paragraphs: [
+          "From Hamilton the road heads out to Pirongia, where Mount Pirongia fills the skyline, then runs through farmland and bush via Ōpārau to Kāwhia Harbour.",
+          "Google Maps also flagged roadworks along the route that day, a good reminder to check the way ahead and allow extra time on rural roads.",
+        ],
+      },
+      {
+        heading: "Moving to or from Kāwhia: what to plan for",
+        paragraphs: [
+          "Kāwhia is rural and coastal, so a few things are worth planning. Confirm driveway and gate access with your movers, protect mattresses and upholstery with blankets and covers, and allow for a longer day, because the drive each way is over an hour even in a car.",
+          "We quote on volume, distance and access, so you get a clear price before the truck arrives.",
+        ],
+      },
+      {
+        heading: "We move Hamilton to Kāwhia and the places in between",
+        paragraphs: [
+          "We are based in Te Kauwhata and work across the Waikato, including Hamilton, Rototuna and Huntly, and out to rural destinations such as Mokau and Kāwhia. If you are in Pirongia or Ōpārau, or anywhere on the way, tell us when you ask for a quote.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/work/hamilton-to-kawhia-move-route-map.webp",
+        alt: "Google Maps route from Hamilton to Kāwhia through Pirongia and Ōpārau, 81 km and 1 hour 27 minutes",
+        caption: "The route: 81 km from Hamilton through Pirongia and Ōpārau to Kāwhia. Map: Google Maps.",
+      },
+      {
+        src: "/work/hamilton-to-kawhia-move-truck-at-the-property.webp",
+        alt: "Moving truck with the tail lift down on a lawn beside a house, loaded with boxes before a Hamilton to Kāwhia move",
+        caption: "On site in Hamilton with the tail lift down and the load packed in.",
+      },
+      {
+        src: "/work/hamilton-to-kawhia-move-boxes-on-the-tail-lift.webp",
+        alt: "Boxes stacked on the lowered tail lift of a moving truck at the end of a narrow driveway",
+        caption: "Boxes lined up on the tail lift at the end of a narrow driveway.",
+      },
+      {
+        src: "/work/hamilton-to-kawhia-move-packed-with-boxes-and-fishing-rods.webp",
+        alt: "Inside a moving truck: stacked boxes, fishing rods, a spirit level, a hand trolley and a roller track",
+        caption: "Boxes, fishing rods, a spirit level and a hand trolley packed in around the roller track.",
+      },
+      {
+        src: "/work/hamilton-to-kawhia-move-loaded-with-boxes-and-gym-gear.webp",
+        alt: "Rear of a moving truck packed with boxes, a slow cooker, a fan and a cross trainer",
+        caption: "Boxes, a slow cooker, a fan and a cross trainer, with straps on hand for the road.",
+      },
+    ],
+    planningTitle: "How to plan a Hamilton to Kāwhia move",
+    planningPoints: [
+      "Confirm access at both ends: driveway width, gates, overhanging trees and where the truck can park.",
+      "Pack cartons to a manageable weight and label each one by room.",
+      "Tell us about long or awkward items such as fishing rods, tools and gym equipment so they travel safely along the truck wall.",
+      "Allow extra time for a rural drive of about 81 kilometres each way.",
+      "Check the weather and cover mattresses and upholstery for the coastal drive.",
+    ],
+    checklistTitle: "Hamilton to Kāwhia moving day checklist",
+    checklistItems: [
+      "Keep keys, documents, medication and valuables with you, not in the truck.",
+      "Label cartons by room so unloading in Kāwhia is quick.",
+      "Disconnect appliances and empty the freezer the day before.",
+      "Clear a path from the door to the truck at both ends.",
+      "Confirm the pick-up time and your Kāwhia address with the crew.",
+    ],
+    faq: [
+      {
+        question: "Do you do Hamilton to Kāwhia moves?",
+        answer: "Yes. We move households between Hamilton and Kāwhia, loading in Hamilton and unloading at your Kāwhia address. If you are in Pirongia, Ōpārau or somewhere else along the way, tell us and we will quote for it.",
+      },
+      {
+        question: "How far is Hamilton from Kāwhia?",
+        answer: "About 81 kilometres by road, which Google Maps put at around an hour and twenty-seven minutes by car on the day of our recent move. A loaded truck takes longer.",
+      },
+      {
+        question: "Can you move fishing gear, tools and gym equipment?",
+        answer: "Yes. Our recent Kāwhia load included fishing rods, a spirit level and a cross trainer alongside cartons and appliances. Tell us about long or awkward items when you ask for a quote.",
+      },
+      {
+        question: "Can you load from a narrow driveway?",
+        answer: "Yes. A tail lift truck, a hand trolley and a plan for access mean we can load from tight driveways. Tell us about gates, trees and slopes when you book.",
+      },
+      {
+        question: "How do I get a quote for a Hamilton to Kāwhia move?",
+        answer: "Call us, email us or use the quote form with your Hamilton pick-up and Kāwhia drop-off addresses and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
   {
     slug: "4-bedroom-house-move-mokau-to-waikura-valley",
     date: "2026-11-23",

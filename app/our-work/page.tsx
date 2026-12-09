@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CallUsButton } from "@/shared/components/callUsButton";
 import { StoryHighlights } from "@/shared/components/storyHighlights";
+import { BUSINESS } from "@/utils/business";
 import { SITE_URL } from "@/utils/seoBlogs";
 import {
   INSTAGRAM_URL,
   highlightGroups,
+  trips,
   workOgImage,
   workPath,
   workPosts,
@@ -26,12 +28,36 @@ const ogImage = workPosts.length
 const pageDescription =
   "See recent house, office and intercity moves by Move Mate Relocations NZ across Hamilton, Auckland, Mokau and beyond. Real jobs, real crews.";
 
+// Gallery-level keywords: the locations of the jobs shown, plus the work in general.
+const galleryKeywords = Array.from(
+  new Set([
+    "house removals photos",
+    "furniture movers Waikato",
+    "intercity movers New Zealand",
+    ...trips.map((t) => t.keywords[0]),
+    "Move Mate Relocations NZ",
+  ]),
+).slice(0, 12);
+
 export const metadata: Metadata = {
   title: "Our Work: Real Moves Across NZ",
   description: pageDescription,
-  alternates: { canonical: "/our-work/" },
+  keywords: galleryKeywords,
+  alternates: { canonical: "/our-work/", languages: { "en-NZ": "/our-work/" } },
   // Keep the page out of search results until real jobs are added.
-  robots: workPosts.length ? undefined : { index: false, follow: true },
+  robots: workPosts.length
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : { index: false, follow: true },
   openGraph: {
     title: "Our Work: Real Moves Across NZ | Move Mate Relocations NZ",
     description: pageDescription,
@@ -53,6 +79,10 @@ export default function OurWorkPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    inLanguage: "en-NZ",
+    keywords: galleryKeywords.join(", "),
+    isPartOf: { "@id": `${BUSINESS.url}#website` },
+    publisher: { "@id": `${BUSINESS.url}#business` },
     name: "Our Work | Move Mate Relocations NZ",
     url: `${SITE_URL}${bp}/our-work/`,
     mainEntity: {

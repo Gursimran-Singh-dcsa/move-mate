@@ -137,6 +137,10 @@ export function StoryHighlights({ highlights, moreHref }: Props) {
           aria-modal="true"
           aria-label={`${current.label} highlights`}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90"
+          onClick={(e) => {
+            // Only the dark area outside the card: clicks inside the card bubble up with a different target.
+            if (e.target === e.currentTarget) close();
+          }}
         >
           <div className="relative h-dvh w-full max-w-[440px] overflow-hidden bg-black sm:h-[92vh] sm:rounded-2xl">
             {post.video ? (
@@ -198,19 +202,49 @@ export function StoryHighlights({ highlights, moreHref }: Props) {
               </button>
             </div>
 
-            {/* tap zones */}
+            {/* tap zones: large invisible touch targets (the arrows below are the labelled controls) */}
             <button
               type="button"
-              aria-label="Previous"
+              aria-hidden="true"
+              tabIndex={-1}
               onClick={prev}
               className="absolute inset-y-16 left-0 w-1/3 cursor-pointer"
             />
             <button
               type="button"
-              aria-label="Next"
+              aria-hidden="true"
+              tabIndex={-1}
               onClick={next}
               className="absolute inset-y-16 right-0 w-1/3 cursor-pointer"
             />
+
+            {/* visible arrows */}
+            {!(pos.h === 0 && pos.s === 0) && (
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={prev}
+                className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+            )}
+            <button
+              type="button"
+              aria-label={
+                pos.h === highlights.length - 1 && pos.s === current.posts.length - 1
+                  ? "Close"
+                  : "Next slide"
+              }
+              onClick={next}
+              className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/70"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
 
             <div className="absolute inset-x-0 bottom-0 space-y-3 p-4 text-white">
               <p className="text-xs font-semibold opacity-80">

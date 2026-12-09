@@ -20,6 +20,8 @@ files and one block of data, then pushing to `main`.
 9. [After it is live](#9-after-it-is-live)
 10. [Troubleshooting](#10-troubleshooting)
 11. [Likes (Firebase)](#11-likes-firebase)
+12. [SEO tags on work pages (read this)](#12-seo-tags-on-work-pages-read-this)
+13. [Blog article and share image for a trip](#13-blog-article-and-share-image-for-a-trip)
 
 ---
 
@@ -108,6 +110,7 @@ example `mokauPosts`):
   slug: "mokau-to-waikura-valley-4-bedroom-move-truck-packed",
   title: "Mokau to Waikura Valley 4 bedroom move: truck packed and ready",
   shortTitle: "Mokau to Waikura Valley move: truck packed and ready",
+  keywords: ["packed moving truck Mokau", "wardrobe removal", "boxes and lamps moving", "4 bedroom house move", "Mokau to Waikura Valley removals"],
   location: "Mokau to Waikura Valley",
   trip: "mokau-waikura-valley",
   image: "/work/mokau-to-waikura-valley-4-bedroom-move-truck-packed.webp",
@@ -126,6 +129,9 @@ Writing tips:
   the URL, search listings and its like count).
 - **`shortTitle`**: shown in Google results and share previews. **60
   characters or fewer.**
+- **`keywords`**: 4-6 phrases **unique to this post**: what the photo shows and
+  the job it belongs to (see [section 12](#12-seo-tags-on-work-pages-read-this)).
+  Required. The build merges them with the trip's keywords.
 - **`alt`**: describe what is actually in the photo, plainly. Do not stuff
   keywords.
 - **`caption`**: only facts you know. Hashtags and emoji are fine; they are
@@ -196,8 +202,10 @@ All in `utils/workPosts.ts`:
 
 1. Add the id to the `TripId` type:
    `export type TripId = "rototuna-dairy-flat" | ... | "your-new-trip";`
-2. Add it to the `trips` list with the circle label (keep it short; it wraps to
-   two lines): `{ id: "your-new-trip", label: "Place A to Place B" }`.
+2. Add it to the `trips` list: `label` (the circle text; keep it short, it wraps to
+   two lines), `keywords` (3 location terms for the trip, for example
+   `"Place A to Place B movers"`), `areas` (the places covered; used for
+   structured data) and `serviceType`.
 3. Add a new array of posts for it (like `mokauPosts`), each with
    `trip: "your-new-trip"`.
 4. Include that array in the `workPosts` list near the bottom:
@@ -215,6 +223,7 @@ The first photo of a trip is used as its circle cover.
 | `slug` | yes | URL and like id. Unique. Lowercase, digits, hyphens. Never change once live. |
 | `title` | yes | Full page heading. Can be long. |
 | `shortTitle` | yes | Search and share title. 60 characters or fewer. |
+| `keywords` | yes | 4-6 phrases unique to this post (what it shows + the job). Becomes the page's meta keywords, article tags and structured-data keywords. |
 | `location` | yes | Shown under the account name. |
 | `trip` | yes | Must exist in `trips`. |
 | `image` | yes | `/work/<file>.webp`. Photo, or the poster for a video. |
@@ -246,6 +255,7 @@ Check:
 - [ ] Phone width (use the browser dev tools): circles scroll sideways and
   "View all" stays at the right.
 - [ ] Number plates, house numbers and so on are unreadable in every photo.
+- [ ] The post has its own `keywords` (not copied from another post) and none name towns the job never touched.
 - [ ] The like heart toggles and the number shows next to it (hidden at 0).
 
 Type check and lint your changes:
@@ -338,3 +348,108 @@ Key facts:
 - Each browser remembers its own likes in local storage (`mm_liked_posts`).
 - The privacy policy section "Likes & Sharing" describes this. If you change how
   likes work, update that section too.
+
+---
+
+## 12. SEO tags on work pages (read this)
+
+**Rule: every work page gets its own meta keywords, based on the work shown. Never
+let a work page inherit the site-wide keyword list.** The site-wide list in
+`app/layout.tsx` names towns such as Tauranga and Huntly; on a Hamilton to Taupo
+post that is wrong and unhelpful. Page-level `keywords` replace it.
+
+### What each post page outputs
+
+| Tag | Where it comes from |
+| --- | --- |
+| `<title>` | `shortTitle` (60 characters or fewer, no site suffix) |
+| `meta description` | built from `caption` (hashtags and emoji removed, padded to 110-155 characters) |
+| `meta keywords` | `workKeywords(post)`: the post's own `keywords`, then the trip's `keywords`, then the brand. De-duplicated, max 10. |
+| `robots` and `googlebot` | `index, follow` plus `max-image-preview:large`, `max-snippet:-1`, `max-video-preview:-1` (lets Google show large photo previews and full snippets) |
+| canonical and `hreflang="en-NZ"` | the post's own URL |
+| Open Graph | title, description, URL, 1200x630 JPEG with alt text, `article:section` = Our Work, `article:tag` = the keywords, `article:published_time` |
+| Twitter card | `summary_large_image` with the same image |
+| JSON-LD | `WebPage` (linked to the site and business), `Service` (`serviceType` + `areaServed` places from the trip), `ImageObject` or `VideoObject` (keywords, creator, copyright holder), `BreadcrumbList`. All `@id` references resolve to the business and website already defined in the site layout. |
+
+The `/our-work/` gallery page has its own keywords (the locations of every trip
+plus general terms) and the same robots, canonical and `hreflang` tags.
+
+### Writing good keywords
+
+- Think "what would a customer type?": `Taupo removalists`, `washing machine movers`,
+  `tail lift moving truck`, `4 bedroom house movers`.
+- Mix **place** terms (from/to towns and suburbs the job really covered) with
+  **what is in the photo** (couch, wardrobe, appliances, tail lift, shrink wrap).
+- Keep it to 4-6 per post. The build caps the final list at 10.
+- Only name places the job really touched. No stuffing, no repeated phrases.
+- Each post must differ from its siblings in its own terms, so pages do not
+  compete with each other.
+
+### Honest note about what helps
+
+Google has ignored the `meta keywords` tag since 2009, and Bing may treat a long
+stuffed list as a negative signal. Keeping the list short and accurate costs
+nothing and keeps the tag truthful. The tags that genuinely help the business
+appear in relevant results are the **title, description, canonical, large image
+preview permission, structured data (`Service` with `areaServed`, `ImageObject`,
+`VideoObject`) and internal links**. Those are all in place. Do not remove them.
+
+### Checking it
+
+After adding posts, run a production build and look at the output HTML (not the
+dev server). The checks that were run when this was built:
+
+- Every post has a `keywords` meta of 4-10 phrases and no two posts share the same string.
+- No post carries the old site-wide generic phrases (for example "Tauranga furniture movers").
+- `article:tag` count equals the keyword count; `article:section` is "Our Work".
+- `googlebot` contains `max-image-preview:large`; `hreflang="en-NZ"` is present.
+- JSON-LD parses, and every `{"@id": ...}` reference points at a node that exists.
+
+---
+
+## 13. Blog article and share image for a trip
+
+Each trip can have a story-style blog article. It targets searches such as
+"Hamilton to Taupo movers" and shows that the business works that route. Examples:
+`hamilton-to-taupo-movers` and `hamilton-to-kawhia-movers` in `utils/seoBlogs.ts`.
+
+### Step 1. Write the article (`utils/seoBlogs.ts`)
+
+Add an entry at the top of `blogEntries`. Fields: `slug`, `date`, `keyword`, `city`,
+`image`, `imageAlt`, `imagePosition`, `ogImage`, `keywords`, `title`, `metaTitle`,
+`description`, `metaDescription`, `intro`, `stats`, `sections`, `gallery`,
+`planningTitle`/`planningPoints`, `checklistTitle`/`checklistItems`, `faq`.
+
+- Use plate-blurred photos from `public/work/` for `image` and `gallery`.
+- `metaTitle`: 60 characters or fewer. `metaDescription`: 110-155 characters.
+- `keywords`: unique to the article (place names plus macron and plain spellings
+  such as "Kāwhia" and "Kawhia"). Do not copy another article's list.
+- **Stick to facts.** Write the story only from what the photos, the map and the
+  client told you: route, distance, crew size, what was loaded, equipment used.
+  Do not invent customers, quotes, timings, prices or "zero damage" claims. Where a
+  fact is general knowledge (for example "around 150 km"), hedge it ("around").
+- Link back: set `blog: "<article-slug>"` on each work post of the trip in
+  `utils/workPosts.ts`, so every post shows "Read the full story on our blog".
+
+### Step 2. Make the social share image
+
+```bash
+node scripts/make-blog-share-image.mjs public/blog/og/<slug>.jpg public/work/<photo>.webp \
+  "Hamilton to" "Taupo" "Hamilton" "Taupo" "Cambridge  ·  Tirau  ·  Putaruru  ·  Tokoroa" 120
+```
+
+Arguments: output file, photo, headline line 1, headline line 2, route start,
+route end, a facts line (towns passed or distance), then two optional numbers:
+photo top offset and photo shift-right in pixels (use the shift to bring the
+subject out from under the headline panel). Open the result and check it: the
+headline must be readable, the subject visible and the logo clear. Then set
+`ogImage: "/blog/og/<slug>.jpg"` on the article. The blog page uses it for Open
+Graph and Twitter with its 1200x630 size and alt text.
+
+### Step 3. Check it
+
+Build for production and look at the exported HTML: one H1; `og:image` is the
+1200x630 file and exists; `twitter:image` matches; `article:published_time` is
+set; `BlogPosting` has `datePublished`; the article is in `sitemap-blog.xml`.
+After going live, paste the URL into Facebook's Sharing Debugger and the LinkedIn
+Post Inspector and use "scrape again" (they cache previews).

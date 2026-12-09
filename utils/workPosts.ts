@@ -1,12 +1,23 @@
 // Client work shown on /our-work, the homepage highlights bar and post pages.
 
-export type TripId = "rototuna-dairy-flat" | "auckland-huntly" | "mokau-waikura-valley";
+export type TripId =
+  | "hamilton-kawhia"
+  | "hamilton-taupo"
+  | "rototuna-dairy-flat"
+  | "auckland-huntly"
+  | "mokau-waikura-valley";
 
 export type WorkPost = {
   slug: string;
   title: string;
   /** Search/share title, 60 characters or fewer (the full title is the page heading). */
   shortTitle: string;
+  /**
+   * Search keywords unique to THIS post: what the photo shows and the job it
+   * belongs to. Merged with the trip's keywords by workKeywords(). Write 4-6
+   * natural phrases a customer might search; no stuffing, no unrelated places.
+   */
+  keywords: string[];
   location: string;
   /** Which trip (highlight) this photo belongs to. */
   trip: TripId;
@@ -24,10 +35,51 @@ export type WorkPost = {
 };
 
 /** One highlight per trip. Add a trip here, then tag posts with its id. */
-export const trips: Array<{ id: TripId; label: string }> = [
-  { id: "rototuna-dairy-flat", label: "Rototuna to Dairy Flat" },
-  { id: "auckland-huntly", label: "Auckland to Huntly" },
-  { id: "mokau-waikura-valley", label: "Mokau to Waikura Valley" },
+export const trips: Array<{
+  id: TripId;
+  label: string;
+  /** Location/job keywords shared by every post of this trip. */
+  keywords: string[];
+  /** Places this job covers (used for structured-data areaServed). */
+  areas: string[];
+  serviceType: string;
+}> = [
+  {
+    id: "hamilton-kawhia",
+    label: "Hamilton to Kāwhia",
+    // "Kawhia" (no macron) is how most people type it, so keep both spellings.
+    keywords: ["Hamilton to Kawhia movers", "Kāwhia removalists", "Hamilton furniture movers"],
+    areas: ["Hamilton", "Kāwhia"],
+    serviceType: "House and furniture removals",
+  },
+  {
+    id: "hamilton-taupo",
+    label: "Hamilton to Taupo",
+    keywords: ["Hamilton to Taupo movers", "Taupo removalists", "Hamilton furniture movers"],
+    areas: ["Hamilton", "Taupo"],
+    serviceType: "Intercity house and furniture removals",
+  },
+  {
+    id: "rototuna-dairy-flat",
+    label: "Rototuna to Dairy Flat",
+    keywords: ["Hamilton to Auckland movers", "Rototuna movers", "Dairy Flat removalists"],
+    areas: ["Rototuna", "Hamilton", "Dairy Flat", "Auckland"],
+    serviceType: "Intercity house and furniture removals",
+  },
+  {
+    id: "auckland-huntly",
+    label: "Auckland to Huntly",
+    keywords: ["Auckland to Huntly movers", "Huntly removalists", "3 bedroom house movers"],
+    areas: ["Auckland", "Huntly"],
+    serviceType: "House removals",
+  },
+  {
+    id: "mokau-waikura-valley",
+    label: "Mokau to Waikura Valley",
+    keywords: ["Mokau movers", "Waikura Valley movers", "4 bedroom house movers"],
+    areas: ["Mokau", "Waikura Valley"],
+    serviceType: "House removals",
+  },
 ];
 
 /** Client work, newest first. Image files live in public/work/. */
@@ -36,6 +88,7 @@ const aucklandHuntlyPosts: WorkPost[] = [
     slug: "auckland-to-huntly-3-bedroom-move-wrapped-furniture-strapped",
     title: "Auckland to Huntly 3 bedroom move: wrapped and strapped furniture",
     shortTitle: "Auckland to Huntly 3 bedroom move: wrapped furniture",
+    keywords: ["shrink wrapped furniture moving", "furniture wrapping removals", "3 bedroom house move Auckland", "strapped load moving truck", "Auckland house movers"],
     location: "Auckland to Huntly",
     trip: "auckland-huntly",
     image: "/work/auckland-to-huntly-3-bedroom-move-wrapped-furniture-strapped.webp",
@@ -48,6 +101,7 @@ const aucklandHuntlyPosts: WorkPost[] = [
     slug: "auckland-to-huntly-3-bedroom-move-wrapped-dresser-secured",
     title: "Auckland to Huntly 3 bedroom move: wrapped dresser secured",
     shortTitle: "Auckland to Huntly 3 bedroom move: wrapped dresser",
+    keywords: ["dresser removal Auckland", "leather couch moving", "furniture protection removals", "wrapped furniture movers", "3 bedroom move Auckland to Huntly"],
     location: "Auckland to Huntly",
     trip: "auckland-huntly",
     image: "/work/auckland-to-huntly-3-bedroom-move-wrapped-dresser-secured.webp",
@@ -64,6 +118,7 @@ const rototunaPosts: WorkPost[] = [
     slug: "rototuna-hamilton-to-dairy-flat-auckland-wicker-outdoor-furniture-loaded",
     title: `${R}: wicker outdoor furniture loaded`,
     shortTitle: "Hamilton to Dairy Flat move: wicker outdoor furniture",
+    keywords: ["outdoor lounge furniture movers", "wicker outdoor furniture removal", "patio furniture moving Hamilton", "Hamilton to Auckland furniture movers", "cushions and outdoor setting moving"],
     location: "Rototuna, Hamilton to Dairy Flat, Auckland",
     trip: "rototuna-dairy-flat",
     image: "/work/rototuna-hamilton-to-dairy-flat-auckland-wicker-outdoor-furniture-loaded.webp",
@@ -76,6 +131,7 @@ const rototunaPosts: WorkPost[] = [
     slug: "rototuna-hamilton-to-dairy-flat-auckland-truck-tail-lift-down",
     title: `${R}: truck with tail lift down`,
     shortTitle: "Hamilton to Dairy Flat move: truck with tail lift down",
+    keywords: ["tail lift moving truck", "wet weather removals", "rainy day house move", "Hamilton to Dairy Flat removals", "Rototuna removalists"],
     location: "Rototuna, Hamilton to Dairy Flat, Auckland",
     trip: "rototuna-dairy-flat",
     image: "/work/rototuna-hamilton-to-dairy-flat-auckland-truck-tail-lift-down.webp",
@@ -88,6 +144,7 @@ const rototunaPosts: WorkPost[] = [
     slug: "rototuna-hamilton-to-dairy-flat-auckland-appliances-and-trolley-loaded",
     title: `${R}: appliances and trolley loaded`,
     shortTitle: "Hamilton to Dairy Flat move: appliances and trolley",
+    keywords: ["washing machine movers", "appliance moving Hamilton", "hand trolley appliance moving", "Rototuna appliance removals", "boxes and appliances moving"],
     location: "Rototuna, Hamilton to Dairy Flat, Auckland",
     trip: "rototuna-dairy-flat",
     image: "/work/rototuna-hamilton-to-dairy-flat-auckland-appliances-and-trolley-loaded.webp",
@@ -100,6 +157,7 @@ const rototunaPosts: WorkPost[] = [
     slug: "rototuna-hamilton-to-dairy-flat-auckland-truck-parked-at-property",
     title: `${R}: truck parked at the property`,
     shortTitle: "Hamilton to Dairy Flat move: truck at the property",
+    keywords: ["country property removals", "Hamilton to Dairy Flat house move", "house movers Hamilton to Auckland", "moving truck on site", "Rototuna house movers"],
     location: "Rototuna, Hamilton to Dairy Flat, Auckland",
     trip: "rototuna-dairy-flat",
     image: "/work/rototuna-hamilton-to-dairy-flat-auckland-truck-parked-at-property.webp",
@@ -116,6 +174,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-loading-truck-in-the-rain",
     title: `${M}: loading the truck in the rain`,
     shortTitle: "Mokau to Waikura Valley move: loading in the rain",
+    keywords: ["4 bedroom house move Mokau", "rainy day house move", "wet weather removals Mokau", "rural house removals", "blanket wrapped furniture moving"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-loading-truck-in-the-rain.webp",
@@ -129,6 +188,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-crew-with-hand-trolley",
     title: `${M}: crew loading furniture with a hand trolley`,
     shortTitle: "Mokau to Waikura Valley move: crew with hand trolley",
+    keywords: ["Mokau furniture movers", "boxes and furniture moving", "hand trolley tail lift loading", "4 bedroom move Waikura Valley", "chest of drawers removal"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-crew-with-hand-trolley.webp",
@@ -142,6 +202,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-truck-packed",
     title: `${M}: truck packed and ready`,
     shortTitle: "Mokau to Waikura Valley move: truck packed and ready",
+    keywords: ["packed moving truck Mokau", "wardrobe removal", "boxes and lamps moving", "4 bedroom house move", "Mokau to Waikura Valley removals"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-truck-packed.webp",
@@ -155,6 +216,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-truck-roller-track",
     title: `${M}: truck loaded with roller track`,
     shortTitle: "Mokau to Waikura Valley move: truck with roller track",
+    keywords: ["roller track moving truck", "truck loading roller track", "wrapped furniture strapped", "Mokau house movers", "furniture removals Waikato"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-truck-roller-track.webp",
@@ -168,6 +230,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-leather-couch-loaded",
     title: `${M}: leather couch and furniture loaded`,
     shortTitle: "Mokau to Waikura Valley move: leather couch loaded",
+    keywords: ["leather couch movers", "couch removal Mokau", "dining chairs moving", "wrapped furniture removals", "Waikura Valley furniture removals"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-leather-couch-loaded.webp",
@@ -181,6 +244,7 @@ const mokauPosts: WorkPost[] = [
     slug: "mokau-to-waikura-valley-4-bedroom-move-truck-loaded",
     title: `${M}: truck loaded (video)`,
     shortTitle: "Mokau to Waikura Valley move: truck loaded (video)",
+    keywords: ["moving truck loaded video", "Mokau house move video", "4 bedroom move video", "Mokau to Waikura Valley removals", "packed truck bags and boxes"],
     location: "Mokau to Waikura Valley",
     trip: "mokau-waikura-valley",
     image: "/work/mokau-to-waikura-valley-4-bedroom-move-truck-loaded-poster.webp",
@@ -193,11 +257,201 @@ const mokauPosts: WorkPost[] = [
   },
 ];
 
+const T = "Hamilton to Taupo move";
+const taupoPosts: WorkPost[] = [
+  {
+    slug: "hamilton-to-taupo-move-route-map",
+    title: `${T}: the route`,
+    shortTitle: "Hamilton to Taupo move: the route",
+    keywords: ["Hamilton to Taupo route", "driving route Hamilton to Taupo", "Cambridge Tirau Putaruru Tokoroa route", "Hamilton to Taupo removals", "two person removal team"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-route-map.webp",
+    alt: "Satellite map of the driving route from Hamilton to Taupo, passing Cambridge, Tirau, Putaruru and Tokoroa",
+    caption:
+      "The route for our Hamilton to Taupo move, through Cambridge, Tirau, Putaruru and Tokoroa. A two-person crew on this one. 🗺️ #hamiltonmovers #taupo #intercitymovers Map: Google Maps.",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+  {
+    slug: "hamilton-to-taupo-move-truck-at-the-property",
+    title: `${T}: our truck at the property`,
+    shortTitle: "Hamilton to Taupo move: truck at the property",
+    keywords: ["moving truck with tail lift", "house movers Hamilton", "Hamilton removalists", "Hamilton to Taupo house movers", "two person removal team"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-truck-at-the-property.webp",
+    alt: "Move Mate moving truck with its tail lift down parked beside a house in Hamilton before a move to Taupo",
+    caption:
+      "Truck on site in Hamilton, tail lift down and ready to load for the move to Taupo. A two-person crew on this one. 🚚 #hamiltonmovers #taupo #housemovers",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+  {
+    slug: "hamilton-to-taupo-move-truck-loaded-and-ready",
+    title: `${T}: truck loaded and ready`,
+    shortTitle: "Hamilton to Taupo move: truck loaded and ready",
+    keywords: ["packed moving truck", "chest of drawers removal", "hand trolley moving", "bags and furniture moving", "Hamilton to Taupo furniture movers"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-truck-loaded-and-ready.webp",
+    alt: "Rear of a moving truck loaded with bags, a white chest of drawers, furniture and a hand trolley for a Hamilton to Taupo move",
+    caption:
+      "Bags, drawers, a hand trolley and furniture packed tight and strapped in, ready for the drive from Hamilton to Taupo. 📦 #hamiltonmovers #taupo",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+  {
+    slug: "hamilton-to-taupo-move-tail-lift-and-hand-trolley",
+    title: `${T}: tail lift and hand trolley`,
+    shortTitle: "Hamilton to Taupo move: tail lift and hand trolley",
+    keywords: ["tail lift moving truck", "hand trolley furniture moving", "heavy furniture movers Hamilton", "safe furniture loading", "Hamilton to Taupo removals"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-tail-lift-and-hand-trolley.webp",
+    alt: "Moving truck loaded with furniture and a yellow hand trolley, with the tail lift lowered, during a Hamilton to Taupo move",
+    caption:
+      "The tail lift and hand trolley do the heavy lifting so a two-person crew can load safely. 💪 #furnituremovers #hamilton #taupo",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+  {
+    slug: "hamilton-to-taupo-move-outdoor-furniture-strapped-in",
+    title: `${T}: outdoor furniture strapped in`,
+    shortTitle: "Hamilton to Taupo move: outdoor furniture strapped in",
+    keywords: ["outdoor furniture movers", "wicker furniture removal", "patio furniture moving", "strapped furniture moving truck", "Taupo outdoor furniture removals"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-outdoor-furniture-strapped-in.webp",
+    alt: "Black wicker outdoor furniture, chairs and white panels strapped down inside a moving truck for a Hamilton to Taupo move",
+    caption:
+      "Outdoor furniture, chairs and panels blanketed and strapped to the load rails so nothing shifts on the road to Taupo. 🛋️ #furnituremovers #taupo",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+  {
+    slug: "hamilton-to-taupo-move-load-secured-to-the-rails",
+    title: `${T}: load secured to the rails`,
+    shortTitle: "Hamilton to Taupo move: load secured to the rails",
+    keywords: ["secure load moving truck", "ratchet straps furniture moving", "load restraint removals", "safe furniture transport Waikato", "intercity furniture movers"],
+    location: "Hamilton to Taupo",
+    trip: "hamilton-taupo",
+    image: "/work/hamilton-to-taupo-move-load-secured-to-the-rails.webp",
+    alt: "Inside a moving truck: wicker furniture, boxes and white panels held with orange ratchet straps along the load rails",
+    caption:
+      "Every item held with ratchet straps along the load rails before leaving Hamilton for Taupo. 🔒 #housemovers #intercitymovers #taupo",
+    blog: "hamilton-to-taupo-movers",
+    date: "2026-12-08",
+  },
+];
+
+const K = "Hamilton to Kāwhia move";
+const kawhiaPosts: WorkPost[] = [
+  {
+    slug: "hamilton-to-kawhia-move-route-map",
+    title: `${K}: the route`,
+    shortTitle: "Hamilton to Kāwhia move: the route",
+    keywords: ["Hamilton to Kawhia route", "driving route Hamilton to Kawhia", "Pirongia Oparau route", "Hamilton to Kawhia 81 km", "Kawhia removals"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-route-map.webp",
+    alt: "Google Maps route from Hamilton to Kāwhia through Pirongia and Ōpārau, 81 km and 1 hour 27 minutes",
+    caption:
+      "The route for our Hamilton to Kāwhia move: about 81 km and roughly 1 hr 27 min by Google Maps, through Pirongia and Ōpārau. 🗺️ #hamiltonmovers #kawhia #intercitymovers Map: Google Maps.",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-truck-at-the-property",
+    title: `${K}: our truck at the property`,
+    shortTitle: "Hamilton to Kāwhia move: truck at the property",
+    keywords: ["moving truck with tail lift", "house movers Hamilton", "Hamilton removalists", "Hamilton to Kawhia house movers", "coastal removals Waikato"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-truck-at-the-property.webp",
+    alt: "Moving truck with the tail lift down on a lawn beside a house, loaded with boxes before a Hamilton to Kāwhia move",
+    caption:
+      "Truck on site with the tail lift down and the load packed in, ready for the drive from Hamilton to Kāwhia. 🚚 #hamiltonmovers #kawhia #housemovers",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-truck-parked-on-the-lawn",
+    title: `${K}: truck parked on the lawn`,
+    shortTitle: "Hamilton to Kāwhia move: truck parked on the lawn",
+    keywords: ["removal truck on site", "Hamilton to Kawhia furniture removals", "tail lift removal truck", "household removals Hamilton", "Kawhia house move"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-truck-parked-on-the-lawn.webp",
+    alt: "Moving truck parked on a lawn with the tail lift down, houses and blue sky behind",
+    caption:
+      "Our truck parked on the lawn with the tail lift down and the load ready for the road to Kāwhia. ☀️ #furnitureremovals #hamilton #kawhia",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-boxes-on-the-tail-lift",
+    title: `${K}: boxes on the tail lift`,
+    shortTitle: "Hamilton to Kāwhia move: boxes on the tail lift",
+    keywords: ["boxes on tail lift", "moving boxes Hamilton", "narrow driveway removals", "tail lift loading boxes", "carton moving service"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-boxes-on-the-tail-lift.webp",
+    alt: "Boxes stacked on the lowered tail lift of a moving truck at the end of a narrow driveway",
+    caption:
+      "Boxes lined up on the tail lift at the end of a narrow driveway, ready to go in. 📦 #movingboxes #hamiltonmovers",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-loading-boxes-down-the-driveway",
+    title: `${K}: loading down the driveway`,
+    shortTitle: "Hamilton to Kāwhia move: loading down the driveway",
+    keywords: ["tight driveway removal truck", "driveway loading removal truck", "stacked cartons moving", "tail lift driveway loading", "Hamilton house removals boxes"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-loading-boxes-down-the-driveway.webp",
+    alt: "Cartons on a moving truck's tail lift beside a wooden fence under trees",
+    caption:
+      "Cartons stacked on the tail lift beside the fence, loading the truck from a tight driveway. 💪 #removals #hamilton #kawhia",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-packed-with-boxes-and-fishing-rods",
+    title: `${K}: boxes and fishing rods loaded`,
+    shortTitle: "Hamilton to Kāwhia move: boxes and fishing rods loaded",
+    keywords: ["fishing gear removals", "boxes and cartons removal", "roller track moving truck", "packed removal truck", "hand trolley moving"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-packed-with-boxes-and-fishing-rods.webp",
+    alt: "Inside a moving truck: stacked boxes, fishing rods, a spirit level, a hand trolley and a roller track",
+    caption:
+      "Boxes of every size, fishing rods, a spirit level and a hand trolley, all packed in around the roller track. 🎣 #movers #kawhia #hamiltonmovers",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+  {
+    slug: "hamilton-to-kawhia-move-loaded-with-boxes-and-gym-gear",
+    title: `${K}: boxes and gym gear loaded`,
+    shortTitle: "Hamilton to Kāwhia move: boxes and gym gear loaded",
+    keywords: ["cross trainer moving", "exercise equipment removals", "gym equipment movers", "kitchen appliance moving", "boxes and appliances removals"],
+    location: "Hamilton to Kāwhia",
+    trip: "hamilton-kawhia",
+    image: "/work/hamilton-to-kawhia-move-loaded-with-boxes-and-gym-gear.webp",
+    alt: "Rear of a moving truck packed with boxes, a slow cooker, a fan and a cross trainer",
+    caption:
+      "Boxes, a slow cooker, a fan and a cross trainer packed in, with straps on hand for the road to Kāwhia. 📦 #housemovers #hamilton #kawhia",
+    blog: "hamilton-to-kawhia-movers",
+    date: "2026-12-09",
+  },
+];
+
 /**
  * Newest first. Array order breaks ties (same date), so the trip listed
  * first below shows first.
  */
-export const workPosts: WorkPost[] = [...rototunaPosts, ...aucklandHuntlyPosts, ...mokauPosts].sort(
+export const workPosts: WorkPost[] = [...kawhiaPosts, ...taupoPosts, ...rototunaPosts, ...aucklandHuntlyPosts, ...mokauPosts].sort(
   (a, b) => b.date.localeCompare(a.date),
 );
 
@@ -229,4 +483,23 @@ export function workMetaDescription(post: WorkPost) {
   if (d.length < 110) d += ` Recent job by Move Mate Relocations NZ: ${post.location}.`;
   if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, "") + "...";
   return d;
+}
+
+export const tripOf = (post: WorkPost) => trips.find((t) => t.id === post.trip)!;
+
+/**
+ * Unique meta keywords for a post: its own terms first, then its trip's
+ * location terms, then the brand. De-duplicated (case-insensitive), max 10.
+ */
+export function workKeywords(post: WorkPost) {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const k of [...post.keywords, ...tripOf(post).keywords, "Move Mate Relocations NZ"]) {
+    const key = k.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(k);
+    }
+  }
+  return out.slice(0, 10);
 }
