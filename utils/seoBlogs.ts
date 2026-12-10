@@ -21,6 +21,8 @@ export type SeoBlog = {
   ogImage?: string;
   /** Publish date (YYYY-MM-DD). Blogs are listed newest first. */
   date: string;
+  /** Date of the last real edit (YYYY-MM-DD), for the sitemap. Falls back to `date`. */
+  updated?: string;
   title: string;
   description: string;
   /** Search-result title/description (page <title> and meta). Falls back to title/description. */

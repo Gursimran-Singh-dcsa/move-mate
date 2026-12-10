@@ -453,3 +453,16 @@ Build for production and look at the exported HTML: one H1; `og:image` is the
 set; `BlogPosting` has `datePublished`; the article is in `sitemap-blog.xml`.
 After going live, paste the URL into Facebook's Sharing Debugger and the LinkedIn
 Post Inspector and use "scrape again" (they cache previews).
+
+### Sitemap dates
+
+The sitemaps use real dates, never the build time (a sitemap that says every page
+changed on every deploy is ignored by Google):
+
+- Blog articles use `date`, or `updated: "YYYY-MM-DD"` if you set it. **When you
+  make a real edit to an existing article, add `updated`** with that day.
+- Work posts use their own `date`.
+- `/`, `/our-work/`, `/blog/` and each child sitemap use the newest real content
+  date. The other fixed pages (services, about, contact and so on) have no date on
+  purpose. To give one a date, add `lastmod: "YYYY-MM-DD"` to its entry in
+  `app/sitemap-pages.xml/route.ts` when you really change it.

@@ -1,4 +1,4 @@
-import { siteBase, xmlResponse } from "@/utils/sitemap";
+import { newestWorkDate, siteBase, xmlResponse } from "@/utils/sitemap";
 import { workMetaDescription, workPath, workPosts } from "@/utils/workPosts";
 
 export const dynamic = "force-static";
@@ -11,7 +11,7 @@ export function GET() {
   const base = siteBase();
   const urls = [
     ...(workPosts.length
-      ? [`  <url>\n    <loc>${base}/our-work/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`]
+      ? [`  <url>\n    <loc>${base}/our-work/</loc>\n    <lastmod>${newestWorkDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`]
       : []),
     ...workPosts.map(
       (p) =>
