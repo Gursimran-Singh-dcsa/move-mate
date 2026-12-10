@@ -27,7 +27,7 @@ const Footer = () => {
             </Link>
 
             <Link
-              href="/contact"
+              href="/contact/"
               className="inline-flex items-center justify-center rounded-md border-2 border-primary px-5 py-2.5 text-sm font-bold text-primary transition-all "
             >
               Contact Us
@@ -263,7 +263,7 @@ const Footer = () => {
                 {/* Legal */}
                 <div className="pt-3 border-t border-gray-100 text-xs sm:text-sm text-gray-600">
                   <Link
-                    href="/privacy-policy"
+                    href="/privacy-policy/"
                     className="text-primary hover:underline"
                   >
                     Privacy Policy
@@ -271,7 +271,7 @@ const Footer = () => {
 
                   <span className="mx-2">|</span>
                   <Link
-                    href="/terms-and-conditions"
+                    href="/terms-and-conditions/"
                     className="text-primary hover:underline"
                   >
                     Terms & Conditions

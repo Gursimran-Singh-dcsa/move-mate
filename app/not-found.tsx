@@ -37,7 +37,7 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/contact"
+            href="/contact/"
             className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-midnight-blue/15 bg-white px-7 text-sm font-bold text-midnight-blue transition hover:border-primary hover:text-primary"
           >
             Contact Us

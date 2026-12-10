@@ -8,7 +8,7 @@ import {
   serviceDetails,
   servicePath,
 } from "@/utils/serviceDetails";
-import { SITE_URL } from "@/utils/seoBlogs";
+import { SITE_URL, blogPath, seoBlogs } from "@/utils/seoBlogs";
 
 const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -90,7 +90,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
       <article className="mx-auto max-w-4xl">
-        <Link href="/services" className="text-sm font-semibold text-primary">
+        <Link href="/services/" className="text-sm font-semibold text-primary">
           ← All services
         </Link>
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -113,7 +113,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            href="/get-a-quote"
+            href="/get-a-quote/"
             className="rounded bg-primary px-6 py-3 text-sm font-bold text-white hover:opacity-90"
           >
             Get a free quote
@@ -175,6 +175,22 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         </section>
 
         <section className="mt-12 border-t border-gray-100 pt-8">
+          <h2 className="text-xl font-extrabold">Local moving guides</h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+            {seoBlogs.map((b) => (
+              <li key={b.slug}>
+                <Link
+                  href={blogPath(b.slug)}
+                  className="rounded-full bg-primary/10 px-4 py-2 text-primary"
+                >
+                  {b.city}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-10 border-t border-gray-100 pt-8">
           <h2 className="text-xl font-extrabold">Other services</h2>
           <ul className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
             {others.map((s) => (

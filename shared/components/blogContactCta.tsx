@@ -47,7 +47,7 @@ export function BlogContactCta({ slug }: { slug: string }) {
 
       <div className="mt-7 flex flex-wrap gap-3">
         <TrackedLink
-          href="/get-a-quote"
+          href="/get-a-quote/"
           eventName="quote_link_click"
           eventData={{ position }}
           className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
@@ -55,7 +55,7 @@ export function BlogContactCta({ slug }: { slug: string }) {
           Fill the quote form
         </TrackedLink>
         <TrackedLink
-          href="/contact"
+          href="/contact/"
           eventName="quote_link_click"
           eventData={{ position: `${position}_contact` }}
           className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10"

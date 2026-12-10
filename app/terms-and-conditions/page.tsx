@@ -356,21 +356,21 @@ export default function TermsAndConditionsPage() {
 
                 <div className="flex flex-wrap gap-4 text-sm font-semibold">
                   <Link
-                    href="/privacy-policy"
+                    href="/privacy-policy/"
                     className="text-primary hover:underline"
                   >
                     Privacy Policy
                   </Link>
 
                   <Link
-                    href="/contact"
+                    href="/contact/"
                     className="text-primary hover:underline"
                   >
                     Contact Us
                   </Link>
 
                   <Link
-                    href="/get-a-quote"
+                    href="/get-a-quote/"
                     className="text-primary hover:underline"
                   >
                     Get a Quote

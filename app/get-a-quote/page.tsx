@@ -96,7 +96,7 @@ export default function GetAQuotePage() {
                 </p>
 
                 <Link
-                  href="/contact"
+                  href="/contact/"
                   className="mt-2 inline-flex font-bold text-primary hover:underline"
                 >
                   Contact our team →

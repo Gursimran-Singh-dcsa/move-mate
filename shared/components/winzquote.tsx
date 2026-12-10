@@ -6,7 +6,7 @@ export const WinzQuoteSection = () => {
       className="  lg:absolute right-8 top-0 z-10 lg:max-w-[250px] max-w-[130px] min-w-[130px] lg:min-w-[250px] relative left-[calc(100vw-130px)] lg:left-auto  z-99"
       aria-label="WINZ Quote Section"
     >
-      <Link href="/get-a-quote" aria-label="Get a WINZ Quote link">
+      <Link href="/get-a-quote/" aria-label="Get a WINZ Quote link">
         {/* Main Badge */}
         <div
           className="

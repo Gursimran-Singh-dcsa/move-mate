@@ -202,7 +202,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <a
-                      href="/privacy-policy"
+                      href="/privacy-policy/"
                       className="text-sm text-gray-500 hover:text-primary transition-colors"
                     >
                       Privacy Policy
@@ -210,7 +210,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <a
-                      href="/terms-and-conditions"
+                      href="/terms-and-conditions/"
                       className="text-sm text-gray-500 hover:text-primary transition-colors"
                     >
                       Terms & Conditions

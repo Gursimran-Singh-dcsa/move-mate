@@ -356,14 +356,14 @@ const Quote = () => {
           <span>
             By submitting this form, you agree to our{" "}
             <Link
-              href="/privacy-policy"
+              href="/privacy-policy/"
               className="font-semibold text-primary hover:underline"
             >
               Privacy Policy
             </Link>{" "}
             and{" "}
             <Link
-              href="/terms-and-conditions"
+              href="/terms-and-conditions/"
               className="font-semibold text-primary hover:underline"
             >
               Terms and Conditions

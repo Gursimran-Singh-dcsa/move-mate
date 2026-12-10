@@ -5,6 +5,7 @@ import { BlogCard } from "@/shared/components/blogCard";
 import { BlogContactCta } from "@/shared/components/blogContactCta";
 import { ShareButtons } from "@/shared/components/shareButtons";
 import { notFound } from "next/navigation";
+import { serviceDetails, servicePath } from "@/utils/serviceDetails";
 import { SITE_URL, blogPath, seoBlogBySlug, seoBlogs } from "@/utils/seoBlogs";
 
 export function generateStaticParams() {
@@ -113,7 +114,7 @@ export default async function SeoBlogDetailPage(
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <article className="mx-auto max-w-4xl">
-        <Link href="/blog" className="text-sm font-semibold text-primary">
+        <Link href="/blog/" className="text-sm font-semibold text-primary">
           ← Back to blog
         </Link>
 
@@ -215,13 +216,13 @@ export default async function SeoBlogDetailPage(
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/get-a-quote"
+              href="/get-a-quote/"
               className="inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-bold text-white"
             >
               Get a Quote
             </Link>
             <Link
-              href="/services"
+              href="/services/"
               className="inline-flex items-center justify-center rounded-md border border-primary px-5 py-2.5 text-sm font-bold text-primary"
             >
               View Services
@@ -262,6 +263,24 @@ export default async function SeoBlogDetailPage(
         </section>
 
         <BlogContactCta slug={blog.slug} />
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-extrabold tracking-tight">
+            Our moving services
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+            {serviceDetails.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={servicePath(s.slug)}
+                  className="rounded-full bg-primary/10 px-4 py-2 text-primary"
+                >
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="mt-10">
           <h2 className="text-2xl font-extrabold tracking-tight">

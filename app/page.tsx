@@ -6,7 +6,7 @@ import StepsAndQuote from "@/shared/components/StepsAndQuote";
 import { WinzQuoteSection } from "@/shared/components/winzquote";
 import Link from "next/link";
 import { BlogCard } from "@/shared/components/blogCard";
-import { seoBlogs } from "@/utils/seoBlogs";
+import { blogPath, seoBlogs } from "@/utils/seoBlogs";
 import { StoryHighlights } from "@/shared/components/storyHighlights";
 import { highlightGroups } from "@/utils/workPosts";
 export const metadata: Metadata = {
@@ -96,7 +96,7 @@ export default function Home() {
               </p>
             </div>
             <Link
-              href="/blog"
+              href="/blog/"
               className="inline-flex shrink-0 items-center gap-2 rounded-md border-2 border-primary px-6 py-2.5 text-sm font-bold text-primary transition hover:bg-primary hover:text-white"
             >
               Explore all blogs
@@ -127,16 +127,16 @@ export default function Home() {
             and Tauranga, and take intercity jobs across New Zealand.
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
-            {["Te Kauwhata", "Huntly", "Hamilton", "Mokau", "Auckland", "Tauranga"].map(
-              (town) => (
-                <li
-                  key={town}
-                  className="rounded-full bg-primary/10 px-4 py-2 text-primary"
+            {seoBlogs.map((blog) => (
+              <li key={blog.slug}>
+                <Link
+                  href={blogPath(blog.slug)}
+                  className="block rounded-full bg-primary/10 px-4 py-2 text-primary hover:bg-primary hover:text-white"
                 >
-                  {town}
-                </li>
-              ),
-            )}
+                  {blog.city}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

@@ -245,7 +245,7 @@ export default function AboutPage() {
               </div>
 
               <Link
-                href="/services"
+                href="/services/"
                 className="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-6 text-sm font-bold text-white transition hover:opacity-90"
               >
                 Explore Our Services
@@ -300,14 +300,14 @@ export default function AboutPage() {
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
-              href="/get-a-quote"
+              href="/get-a-quote/"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-7 text-sm font-bold text-white transition hover:opacity-90"
             >
               Get a Quote
             </Link>
 
             <Link
-              href="/contact"
+              href="/contact/"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-midnight-blue/10 px-7 text-sm font-bold text-midnight-blue transition hover:border-primary hover:text-primary"
             >
               Contact Us
