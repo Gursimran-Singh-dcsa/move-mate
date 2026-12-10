@@ -36,6 +36,175 @@ export type SeoBlog = {
 
 const blogEntries: SeoBlog[] = [
   {
+    slug: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+    keyword: "Intercity movers Hamilton",
+    city: "Hamilton",
+    image: "/work/hamilton-3-bedroom-house-move-truck-on-site.webp",
+    imageAlt: "Move Mate Relocations truck parked at a Hamilton property before a 3 bedroom house move",
+    imagePosition: "50% 62%",
+    ogImage: "/blog/og/3-bedroom-house-movers-hamilton.jpg",
+    keywords: [
+      "3 bedroom house movers Hamilton",
+      "3 bedroom house move Hamilton",
+      "Hamilton house movers",
+      "Hamilton removalists",
+      "intercity movers Hamilton", "intercity house movers Hamilton", "intercity removals Hamilton",
+      "house removals Hamilton",
+      "two man removal team Hamilton",
+      "2 movers 3 bedroom house",
+      "how long does a 3 bedroom house move take",
+      "Hamilton moving company",
+      "fridge freezer movers Hamilton",
+      "washing machine movers Hamilton",
+      "3 bedroom house removal cost Hamilton",
+      "Hamilton house relocation",
+    ],
+    title: "Intercity Movers Hamilton: A 3 Bedroom House Move in About 4 Hours with 2 Movers",
+    metaTitle: "Intercity Movers Hamilton: 3 Bedroom House | Move Mate",
+    description: "How two movers and one truck handled an intercity Hamilton move of a 3 bedroom house in about four hours: loading, blankets, straps and appliances, with photos.",
+    metaDescription: "Intercity movers in Hamilton: see how two movers and one truck moved a 3 bedroom house in about four hours, with photos from the job.",
+    intro: "A 3 bedroom home means beds, wardrobes, a fridge freezer, a washing machine and dozens of boxes, whichever way you are heading. Our recent intercity Hamilton move was handled by two movers and one truck in about four hours. Here is how the day worked, and what to know before you book an intercity move.",
+    stats: [
+      {
+        label: "Job",
+        value: "3 bedroom house",
+      },
+      {
+        label: "Move type",
+        value: "Intercity",
+      },
+      {
+        label: "Where",
+        value: "Hamilton",
+      },
+      {
+        label: "Crew",
+        value: "2 movers",
+      },
+      {
+        label: "Time",
+        value: "About 4 hours",
+      },
+      {
+        label: "Truck",
+        value: "Tail lift + roller track",
+      },
+      {
+        label: "When",
+        value: "December 2026",
+      },
+    ],
+    sections: [
+      {
+        heading: "A 3 bedroom house move in Hamilton, start to finish in about four hours",
+        paragraphs: [
+          "The truck pulled up at the property, the tail lift went down and two of us got to work. Start to finish, the 3 bedroom move took about four hours.",
+          "On a move like this, most of the time goes into loading and unloading. That is why a well-organised crew and the right equipment make such a difference to how quickly a house move gets done.",
+        ],
+      },
+      {
+        heading: "Two movers, one truck: how the work is split",
+        paragraphs: [
+          "With two movers the jobs are shared. Typically one person builds the load inside the truck, deciding what goes where so heavy items sit low and nothing leans, while the other carries items out of the house and passes them up.",
+          "The tail lift and the roller track on the truck floor do much of the heavy lifting. The tail lift takes bulky items from the ground up to the truck bed, and the roller track lets heavy pieces slide into position instead of being dragged.",
+        ],
+      },
+      {
+        heading: "Protecting appliances and timber furniture",
+        paragraphs: [
+          "This load included a boxed fridge freezer, a boxed washing machine, a solid timber cabinet and a wooden door. Appliances travel best upright in their boxes, and timber furniture needs padding, so grey moving blankets went between pieces and over the surfaces most likely to rub.",
+          "A boxed fridge freezer stood upright against the front wall, the cabinet and door sat beside it, and the washing machine sat nearest the tail lift, held with a yellow ratchet strap.",
+        ],
+      },
+      {
+        heading: "Strapped, not just stacked",
+        paragraphs: [
+          "Ratchet straps along the rails inside the truck tied the load off, including a yellow strap around the boxed washing machine. Whatever the distance, a load that can shift will shift: on corners, at speed bumps and when braking.",
+          "If you are comparing house movers in Hamilton, ask how the load is secured. Blankets and straps are what separate a stacked load from a secured one.",
+        ],
+      },
+      {
+        heading: "Quotes for an intercity 3 bedroom house move",
+        paragraphs: [
+          "Every move is different, so we quote on volume, access and time. The number of bedrooms is a useful guide, but stairs, parking, large appliances and the distance between the two addresses all change how long a move takes.",
+          "You will get a clear price before the truck arrives.",
+        ],
+      },
+      {
+        heading: "Planning an intercity move from Hamilton?",
+        paragraphs: [
+          "We are based in Te Kauwhata and move households across Hamilton and the Waikato. Whether it is a 3 bedroom house or something smaller, or a longer run such as Hamilton to Taupo or Hamilton to Kāwhia, tell us what you are moving and where, and we will quote for it.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/work/hamilton-3-bedroom-house-move-truck-loaded-at-the-property.webp",
+        alt: "Moving truck with the tail lift down on a driveway in Hamilton, loaded with a boxed appliance and furniture blankets",
+        caption: "At the property with the tail lift down and the first items loaded.",
+      },
+      {
+        src: "/work/hamilton-3-bedroom-house-move-fridge-freezer-and-cabinet-loaded.webp",
+        alt: "Inside a moving truck: a boxed fridge freezer, a solid timber cabinet, a wooden door and a boxed washing machine held with straps and blankets",
+        caption: "A boxed fridge freezer, timber cabinet, wooden door and washing machine, blanketed and strapped in.",
+      },
+      {
+        src: "/work/hamilton-3-bedroom-house-move-washing-machine-strapped-in.webp",
+        alt: "Close-up of a boxed washing machine held with a yellow ratchet strap inside a moving truck, with a timber cabinet and door behind it",
+        caption: "The washing machine stays boxed and is held with yellow ratchet straps.",
+      },
+      {
+        src: "/work/hamilton-3-bedroom-house-move-load-secured-with-straps-and-blankets.webp",
+        alt: "Moving truck load secured with grey moving blankets, a roller track on the floor and ratchet straps along the rails",
+        caption: "Blankets between pieces, a roller track on the floor and straps along the rails.",
+      },
+      {
+        src: "/work/hamilton-3-bedroom-house-move-crew-wrapping-with-moving-blankets.webp",
+        alt: "Mover holding a grey moving blanket beside a loaded truck during a Hamilton house move",
+        caption: "Moving blankets going over the furniture before the truck leaves.",
+      },
+    ],
+    planningTitle: "How to plan an intercity 3 bedroom house move",
+    planningPoints: [
+      "Tell us the number of bedrooms and any big items, such as a fridge freezer, washing machine or wardrobes, when you ask for a quote.",
+      "Keep appliances in their original boxes if you still have them; if not, tell us so we can pad and strap them properly.",
+      "Defrost and dry the fridge freezer and drain the washing machine the day before.",
+      "Take apart beds and tall furniture where you can, and ask us if you are unsure.",
+      "Reserve parking and clear the driveway for the truck and tail lift at both addresses.",
+    ],
+    checklistTitle: "Intercity house move checklist",
+    checklistItems: [
+      "Keep keys, documents, medication and valuables with you, not in the truck.",
+      "Label boxes by room so unloading at the new house is quick.",
+      "Disconnect appliances and empty the freezer the day before.",
+      "Clear a path from the door to the truck at both ends.",
+      "Confirm the start time and both addresses with your movers.",
+    ],
+    faq: [
+      {
+        question: "How long does a 3 bedroom intercity move from Hamilton take?",
+        answer: "Our recent intercity Hamilton move of a 3 bedroom house took about four hours with two movers and one truck. The time depends on how much you have, stairs and access at both houses, and how far apart they are.",
+      },
+      {
+        question: "How many movers do I need for a 3 bedroom house?",
+        answer: "Two movers with a tail lift truck handled our recent Hamilton 3 bedroom move. For larger loads, lots of stairs or very heavy items we may suggest more help, so tell us what you are moving when you ask for a quote.",
+      },
+      {
+        question: "Do you move fridge freezers and washing machines?",
+        answer: "Yes. On our recent job a boxed fridge freezer and a boxed washing machine travelled upright, with moving blankets between pieces and ratchet straps holding them in place.",
+      },
+      {
+        question: "Do you do intercity moves from Hamilton?",
+        answer: "Yes. We move households in and out of Hamilton, including longer runs such as Hamilton to Taupo and Hamilton to Kāwhia, as well as moves around Hamilton itself.",
+      },
+      {
+        question: "How do I get a quote for an intercity move from Hamilton?",
+        answer: "Call us, email us or use the quote form with your pick-up and drop-off addresses and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
     slug: "hamilton-to-taupo-movers",
     date: "2026-12-10",
     keyword: "Hamilton to Taupo movers",

@@ -1,6 +1,7 @@
 // Client work shown on /our-work, the homepage highlights bar and post pages.
 
 export type TripId =
+  | "hamilton-3-bedroom"
   | "hamilton-kawhia"
   | "hamilton-taupo"
   | "rototuna-dairy-flat"
@@ -43,7 +44,17 @@ export const trips: Array<{
   /** Places this job covers (used for structured-data areaServed). */
   areas: string[];
   serviceType: string;
+  /** Name for the Service in structured data (default: "<label> removals"). */
+  serviceName?: string;
 }> = [
+  {
+    id: "hamilton-3-bedroom",
+    label: "Intercity - Hamilton",
+    serviceName: "3 bedroom house removals Hamilton",
+    keywords: ["3 bedroom house movers Hamilton", "Hamilton house movers", "intercity movers Hamilton"],
+    areas: ["Hamilton"],
+    serviceType: "House removals",
+  },
   {
     id: "hamilton-kawhia",
     label: "Hamilton to Kāwhia",
@@ -447,11 +458,99 @@ const kawhiaPosts: WorkPost[] = [
   },
 ];
 
+const H = "Hamilton 3 bedroom house move";
+const hamilton3Posts: WorkPost[] = [
+  {
+    slug: "hamilton-3-bedroom-house-move-truck-on-site",
+    title: `${H}: our truck on site`,
+    shortTitle: "Hamilton 3 bedroom house move: truck on site",
+    keywords: ["removal truck on site Hamilton", "house move truck arrival", "Hamilton local removals", "two person removal team", "3 bedroom house move Hamilton"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-truck-on-site.webp",
+    alt: "Move Mate Relocations truck parked at a Hamilton property before a 3 bedroom house move",
+    caption:
+      "Our truck on site in Hamilton for a 3 bedroom house move: two movers, one truck and about four hours start to finish. 🚚 #hamiltonmovers #housemovers",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+  {
+    slug: "hamilton-3-bedroom-house-move-truck-loaded-at-the-property",
+    title: `${H}: loading at the property`,
+    shortTitle: "Hamilton 3 bedroom house move: loading the truck",
+    keywords: ["moving truck loading Hamilton", "tail lift moving truck", "driveway loading removals", "Hamilton house relocation", "house loading removals"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-truck-loaded-at-the-property.webp",
+    alt: "Moving truck with the tail lift down on a driveway in Hamilton, loaded with a boxed appliance and furniture blankets",
+    caption:
+      "Loading up at the property with the tail lift down. A 3 bedroom Hamilton house move handled by two movers in about four hours. #hamiltonremovals #housemovers",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+  {
+    slug: "hamilton-3-bedroom-house-move-fridge-freezer-and-cabinet-loaded",
+    title: `${H}: fridge freezer and cabinet loaded`,
+    shortTitle: "Hamilton 3 bedroom move: fridge freezer and cabinet",
+    keywords: ["fridge freezer movers Hamilton", "refrigerator removal Hamilton", "wooden cabinet moving", "appliance removals Hamilton", "furniture blankets moving"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-fridge-freezer-and-cabinet-loaded.webp",
+    alt: "Inside a moving truck: a boxed fridge freezer, a solid timber cabinet, a wooden door and a boxed washing machine held with straps and blankets",
+    caption:
+      "A boxed fridge freezer, a solid timber cabinet, a wooden door and a washing machine, blanketed and strapped in. 🧊 #applianceremoval #hamiltonmovers",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+  {
+    slug: "hamilton-3-bedroom-house-move-washing-machine-strapped-in",
+    title: `${H}: washing machine strapped in`,
+    shortTitle: "Hamilton 3 bedroom move: washing machine strapped",
+    keywords: ["washing machine movers Hamilton", "appliance moving Hamilton", "ratchet strap appliance moving", "boxed appliance removals", "load restraint straps"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-washing-machine-strapped-in.webp",
+    alt: "Close-up of a boxed washing machine held with a yellow ratchet strap inside a moving truck, with a timber cabinet and door behind it",
+    caption:
+      "The washing machine stays in its box and is held with yellow ratchet straps, with the cabinet and door secured behind it. 🔒 #hamilton #removals",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+  {
+    slug: "hamilton-3-bedroom-house-move-load-secured-with-straps-and-blankets",
+    title: `${H}: load secured with straps and blankets`,
+    shortTitle: "Hamilton 3 bedroom move: straps and blankets",
+    keywords: ["moving blankets and straps", "secured removal load", "roller track moving truck", "furniture protection removals", "wardrobe and cabinet moving"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-load-secured-with-straps-and-blankets.webp",
+    alt: "Moving truck load secured with grey moving blankets, a roller track on the floor and ratchet straps along the rails",
+    caption:
+      "Blankets between pieces, a roller track on the floor and straps along the rails keep the load steady. 💪 #housemovers #hamilton",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+  {
+    slug: "hamilton-3-bedroom-house-move-crew-wrapping-with-moving-blankets",
+    title: `${H}: moving blankets at work`,
+    shortTitle: "Hamilton 3 bedroom move: moving blankets at work",
+    keywords: ["moving blankets removal", "furniture wrapping Hamilton", "removal crew at work", "house contents protection moving", "3 bedroom move Hamilton crew"],
+    location: "Hamilton",
+    trip: "hamilton-3-bedroom",
+    image: "/work/hamilton-3-bedroom-house-move-crew-wrapping-with-moving-blankets.webp",
+    alt: "Mover holding a grey moving blanket beside a loaded truck during a Hamilton house move",
+    caption:
+      "Moving blankets going over the furniture before the truck leaves. 🧺 #hamiltonmovers #furnituremovers",
+    blog: "3-bedroom-house-movers-hamilton",
+    date: "2026-12-10",
+  },
+];
+
 /**
  * Newest first. Array order breaks ties (same date), so the trip listed
  * first below shows first.
  */
-export const workPosts: WorkPost[] = [...kawhiaPosts, ...taupoPosts, ...rototunaPosts, ...aucklandHuntlyPosts, ...mokauPosts].sort(
+export const workPosts: WorkPost[] = [...hamilton3Posts, ...kawhiaPosts, ...taupoPosts, ...rototunaPosts, ...aucklandHuntlyPosts, ...mokauPosts].sort(
   (a, b) => b.date.localeCompare(a.date),
 );
 

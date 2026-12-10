@@ -114,7 +114,7 @@ export default async function WorkPostPage(props: PageProps<"/our-work/[slug]">)
         // Ties this job to the trip's places, so the business can surface for those locations.
         "@type": "Service",
         "@id": `${url}#service`,
-        name: `${trip.label} removals`,
+        name: trip.serviceName ?? `${trip.label} removals`,
         serviceType: trip.serviceType,
         provider: business,
         areaServed: trip.areas.map((name) => ({ "@type": "Place", name })),
