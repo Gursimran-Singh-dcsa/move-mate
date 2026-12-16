@@ -26,11 +26,11 @@ export async function generateMetadata(
   if (!service) return { title: "Services" };
 
   return {
-    title: service.seoTitle,
-    description: service.description,
+    title: { absolute: service.metaTitle },
+    description: service.metaDescription,
     openGraph: {
-      title: `${service.seoTitle} | Move Mate Relocations NZ`,
-      description: service.description,
+      title: service.metaTitle,
+      description: service.metaDescription,
       locale: "en_NZ",
       images: [`${bp}${service.image}`],
     },
@@ -50,7 +50,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       "@type": "Service",
       name: service.title,
       serviceType: service.title,
-      description: service.description,
+      description: service.metaDescription,
       url: pageUrl,
       image: `${SITE_URL}${bp}${service.image}`,
       provider: { "@id": `${BUSINESS.url}#business` },
@@ -126,6 +126,17 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           </a>
         </div>
 
+        {service.sections.map((section) => (
+          <section key={section.heading} className="mt-12">
+            <h2 className="text-2xl font-extrabold">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-4 leading-7 text-gray-700">
+                {paragraph}
+              </p>
+            ))}
+          </section>
+        ))}
+
         <section className="mt-12">
           <h2 className="text-2xl font-extrabold">What&apos;s included</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-gray-700">
@@ -156,11 +167,33 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <section className="mt-10">
           <h2 className="text-2xl font-extrabold">Areas we serve</h2>
           <p className="mt-4 leading-7 text-gray-700">
-            Based in Te Kauwhata, Waikato, we serve Huntly, Hamilton, Mokau,
-            Auckland, Tauranga and the wider Waikato and Bay of Plenty, with
-            intercity moves across New Zealand. Open daily 8am – 8pm.
+            Based in Te Kauwhata, Waikato, we serve Huntly, Hamilton,
+            Cambridge, Te Awamutu, Matamata, Auckland, Tauranga and the wider
+            Waikato and Bay of Plenty, with intercity moves across New Zealand.
+            Open daily 8am – 8pm.
           </p>
         </section>
+
+        {service.jobLinks && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-extrabold">Recent jobs</h2>
+            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {service.jobLinks.map((job) => (
+                <li key={job.href}>
+                  <Link
+                    href={job.href}
+                    className="block h-full rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-primary"
+                  >
+                    <span className="font-bold text-primary">{job.title} →</span>
+                    <span className="mt-1 block text-sm leading-6 text-gray-700">
+                      {job.summary}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mt-10">
           <h2 className="text-2xl font-extrabold">Frequently asked questions</h2>

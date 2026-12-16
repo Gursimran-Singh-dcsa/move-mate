@@ -18,6 +18,7 @@ const pages: SitemapEntry[] = [
     path: servicePath(s.slug),
     priority: 0.8,
     changefreq: "monthly" as const,
+    lastmod: s.updated,
   })),
   { path: "/get-a-quote/", priority: 0.9, changefreq: "monthly" },
   { path: "/about-us/", priority: 0.7, changefreq: "yearly" },

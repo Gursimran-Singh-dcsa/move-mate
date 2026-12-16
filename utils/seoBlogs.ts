@@ -15,6 +15,11 @@ export type SeoBlog = {
   /** Extra photos shown inside the article. */
   gallery?: Array<{ src: string; alt: string; caption: string }>;
   /**
+   * Real jobs we have done in or near this city (links to their articles or
+   * Our Work posts). Only list jobs that actually happened.
+   */
+  jobLinks?: Array<{ href: string; title: string; summary: string }>;
+  /**
    * Social share image (1200x630) used for Open Graph/Twitter. Made with
    * scripts/make-blog-share-image.mjs. Falls back to `image` when not set.
    */
@@ -657,59 +662,179 @@ const blogEntries: SeoBlog[] = [
   {
     slug: "hamilton-furniture-movers",
     date: "2026-09-06",
+    updated: "2026-12-16",
     keyword: "Hamilton furniture movers",
+    keywords: [
+      "Hamilton removalists",
+      "furniture removals Hamilton",
+      "furniture relocation Hamilton",
+      "furniture movers Hamilton NZ",
+      "Hamilton house movers",
+      "single item furniture movers Hamilton",
+      "Hamilton to Auckland movers",
+      "Hamilton to Tauranga movers",
+    ],
     city: "Hamilton",
-    image: "/house_relocation.jpeg",
-    imageAlt: "Movers carrying furniture during a Hamilton house relocation",
-    title: "Hamilton Furniture Movers: Reliable Local and Intercity Relocation",
+    image: "/work/hamilton-3-bedroom-house-move-truck-loaded-at-the-property.webp",
+    imageAlt: "Move Mate Relocations truck with the tail lift down on a Hamilton driveway during a house move",
+    title: "Hamilton Furniture Movers & Removalists: Local Moves and Moves Out of Town",
     metaTitle: "Hamilton Furniture Movers & Removalists | Free Quote",
     metaDescription:
-      "Hamilton furniture movers and removalists from Move Mate. Careful house, single-item and intercity moves with fixed, upfront pricing. Get a free quote today.",
+      "Hamilton furniture movers and removalists. House, single-item and intercity moves to Auckland, Tauranga and Taupo, with photos of real Hamilton jobs.",
     description:
-      "Discover how Move Mate Relocations supports Hamilton families and businesses with careful furniture moving, packing, and stress-free delivery.",
+      "Furniture removals in Hamilton: house moves, single items and moves out of town to Auckland, Taupo, Kāwhia and beyond, with photos from real Hamilton jobs.",
     intro:
-      "Hamilton moves often involve suburban access, shared driveways, and carefully timed handovers. Our Hamilton team plans around these details to reduce delays and protect your larger furniture pieces.",
+      "Hamilton is where a lot of our work starts. We are based up the road in Te Kauwhata, so Hamilton house moves, single furniture items and trips out of the city to Auckland, Taupo and the coast are a regular part of our week. Below is how we handle Hamilton moves, with links to real jobs we have done here.",
+    sections: [
+      {
+        heading: "Furniture removals across Hamilton",
+        paragraphs: [
+          "Most Hamilton moves are house moves between suburbs, or from a Hamilton home to a new town. We bring a truck with a tail lift, moving blankets, ratchet straps and hand trolleys, so heavy items like fridge freezers, washing machines and timber cabinets go up and in without being dragged or tipped.",
+          "On a recent 3 bedroom house move in Hamilton, two movers and one truck had the house loaded and moved in about four hours. Appliances were boxed and strapped to the rails, furniture was wrapped in blankets, and the load was tied off so nothing could shift on the road.",
+        ],
+      },
+      {
+        heading: "Moving out of Hamilton",
+        paragraphs: [
+          "Plenty of our Hamilton jobs leave the city. We have moved Hamilton households south to Taupo, west to the coast at Kāwhia, and north from Rototuna to Dairy Flat in Auckland. For longer trips we load the heaviest pieces first, fill the gaps with boxes, and strap each section so the load stays tight for the whole drive.",
+          "If you are moving between Hamilton and Auckland, Tauranga or anywhere else in the North Island, send us both addresses and a rough list of items. We will confirm the truck, crew and timing in your quote.",
+        ],
+      },
+      {
+        heading: "Single items and furniture pick-ups in Hamilton",
+        paragraphs: [
+          "Not every job is a full house. We also collect single large items around Hamilton, such as couches, beds, wardrobes, fridges and Marketplace or Trade Me purchases, and deliver them to your door.",
+        ],
+      },
+    ],
+    jobLinks: [
+      {
+        href: "/blog/3-bedroom-house-movers-hamilton/",
+        title: "3 bedroom house move in Hamilton",
+        summary: "Two movers, one truck, about four hours, with photos from the day.",
+      },
+      {
+        href: "/blog/hamilton-to-taupo-movers/",
+        title: "Hamilton to Taupo house move",
+        summary: "A household loaded, strapped and driven south via Cambridge, Tirau and Tokoroa.",
+      },
+      {
+        href: "/blog/hamilton-to-kawhia-movers/",
+        title: "Hamilton to Kāwhia move",
+        summary: "Cartons, fishing rods and gym gear driven 81 km out to the west-coast harbour.",
+      },
+      {
+        href: "/our-work/rototuna-hamilton-to-dairy-flat-auckland-truck-parked-at-property/",
+        title: "Rototuna, Hamilton to Dairy Flat, Auckland",
+        summary: "Outdoor furniture, appliances and household items moved north to Auckland.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/work/hamilton-3-bedroom-house-move-fridge-freezer-and-cabinet-loaded.webp",
+        alt: "Boxed fridge freezer, timber cabinet and boxed washing machine strapped inside a moving truck in Hamilton",
+        caption: "Appliances and a timber cabinet strapped to the rails on a Hamilton house move.",
+      },
+      {
+        src: "/work/hamilton-3-bedroom-house-move-load-secured-with-straps-and-blankets.webp",
+        alt: "Moving truck load in Hamilton secured with grey moving blankets and ratchet straps",
+        caption: "Blankets and ratchet straps keep the load tight for the drive.",
+      },
+    ],
     planningTitle: "How we plan Hamilton furniture moves",
     planningPoints: [
-      "Site check for narrow entries, stair turns, and driveway loading space.",
-      "Time-window planning to avoid school and commuter congestion in busy zones.",
-      "Protective wrapping approach for timber furniture and soft upholstery.",
+      "A quick inventory and a check of driveways, stairs and parking at both addresses before we quote.",
+      "Moving blankets, straps and a tail lift for heavy furniture and appliances.",
+      "Start times that fit your settlement date, key handover and work commitments.",
     ],
     checklistTitle: "Hamilton move-day checklist",
     checklistItems: [
-      "Label fragile cartons by room and unloading priority.",
-      "Reserve lift or parking access with your property manager early.",
-      "Keep keys, chargers, and medicines in a personal essentials bag.",
+      "Label boxes by room so they go straight to the right place at the new house.",
+      "Defrost the fridge freezer and drain the washing machine the day before.",
+      "Keep keys, chargers and medicines in a personal essentials bag.",
     ],
     faq: [
       {
-        question:
-          "Do you handle heavy furniture in multi-level Hamilton homes?",
+        question: "How long does a 3 bedroom house move in Hamilton take?",
         answer:
-          "Yes. We use a measured lifting and positioning approach for stairs, landings, and tight corners to move large items safely.",
+          "It depends on the volume, access and distance. On one recent Hamilton job, two movers and one truck moved a 3 bedroom house in about four hours.",
       },
       {
-        question: "Can you combine local and intercity delivery from Hamilton?",
+        question: "Do you move furniture from Hamilton to other cities?",
         answer:
-          "Yes. We can coordinate same-job local pickups and onward transport for intercity destinations when scheduled in advance.",
+          "Yes. We have moved Hamilton customers to Taupo, Kāwhia and Auckland, and we quote moves to Tauranga and other North Island towns.",
+      },
+      {
+        question: "Can you move a single item in Hamilton?",
+        answer:
+          "Yes. We collect and deliver single large items like couches, beds, wardrobes and fridges, including Marketplace and Trade Me purchases.",
+      },
+      {
+        question: "How do I get a quote for a Hamilton move?",
+        answer:
+          "Call us, email us or fill in the quote form with your pick-up and drop-off addresses and a rough list of items, and we will reply with a clear price.",
       },
     ],
   },
   {
     slug: "tauranga-furniture-movers",
     date: "2026-09-06",
+    updated: "2026-12-16",
     keyword: "Tauranga furniture movers",
+    keywords: [
+      "Tauranga movers",
+      "Tauranga removalists",
+      "furniture removals Tauranga",
+      "Hamilton to Tauranga movers",
+      "Tauranga to Hamilton movers",
+      "Auckland to Tauranga furniture movers",
+      "single item movers Tauranga",
+      "office relocation Tauranga",
+    ],
     city: "Tauranga",
     image: "/furniture_removalists.jpeg",
-    imageAlt: "Furniture removalists loading a truck in Tauranga",
-    title: "Tauranga Furniture Movers: Safe, Affordable, and On-Time Service",
+    imageAlt: "Furniture removalists loading a truck for a Tauranga move",
+    title: "Tauranga Furniture Movers & Removalists: Moves To, From and Around Tauranga",
     metaTitle: "Tauranga Furniture Movers & Removalists | Free Quote",
     metaDescription:
-      "Tauranga furniture movers and removalists. Safe, on-time home and office moves, including Auckland and Hamilton to Tauranga. Get a free quote from Move Mate.",
+      "Tauranga furniture movers and removalists. Hamilton to Tauranga, Auckland to Tauranga and local Bay of Plenty moves. Clear pricing, free quote.",
     description:
-      "Looking for Tauranga furniture movers? Learn how our team handles home and office relocations with secure transport and flexible scheduling.",
+      "Moving to, from or around Tauranga? How we handle Hamilton to Tauranga and Auckland to Tauranga moves, single items and office furniture in the Bay of Plenty.",
     intro:
-      "Tauranga relocations can include coastal humidity, apartment access constraints, and fast-changing traffic conditions. We prepare with route planning and furniture protection tailored to these local conditions.",
+      "A lot of Tauranga moves start somewhere else. Families move over the Kaimai Range from Hamilton and the Waikato, or down from Auckland, and others leave the Bay of Plenty for the Waikato. We plan these moves as one direct trip, loading at the first address and unloading at the second on the same job wherever the distance allows.",
+    sections: [
+      {
+        heading: "Hamilton to Tauranga and Tauranga to Hamilton",
+        paragraphs: [
+          "The run between Hamilton and Tauranga is one of the most common routes in the central North Island. We are based in Te Kauwhata in the Waikato, so moves between the two cities are close to home for us. We load the heaviest furniture and appliances first, strap each section of the load to the truck rails and wrap timber and upholstered pieces in moving blankets for the drive.",
+          "Tell us both addresses and any access details, like steep driveways, apartment lifts or tight parking, and we will plan the start time so the truck arrives at the new place with time to unload properly.",
+        ],
+      },
+      {
+        heading: "Auckland to Tauranga furniture moves",
+        paragraphs: [
+          "Moving from Auckland to Tauranga is a longer day. We plan a loading window at the Auckland end that avoids the worst of the traffic, then drive the load straight through. On our Auckland jobs, such as a 3 bedroom move from Auckland to Huntly, furniture is shrink-wrapped, blanketed and strapped down so it arrives in the same condition it left.",
+        ],
+      },
+      {
+        heading: "Single items and office furniture in Tauranga",
+        paragraphs: [
+          "We also move single large items to and from Tauranga, such as couches, beds, fridges and Marketplace or Trade Me purchases, and office furniture for small businesses. Send us what you need moved and where, and we will quote it.",
+        ],
+      },
+    ],
+    jobLinks: [
+      {
+        href: "/our-work/auckland-to-huntly-3-bedroom-move-wrapped-furniture-strapped/",
+        title: "Auckland to Huntly 3 bedroom move",
+        summary: "How we wrap and strap a full house load for a long drive.",
+      },
+      {
+        href: "/blog/3-bedroom-house-movers-hamilton/",
+        title: "3 bedroom house move in Hamilton",
+        summary: "Two movers, one truck, about four hours, with photos from the day.",
+      },
+    ],
     planningTitle: "What makes Tauranga moves different",
     planningPoints: [
       "Moisture-aware wrapping for delicate finishes and fabric items.",
@@ -732,6 +857,16 @@ const blogEntries: SeoBlog[] = [
         question: "Can you move single large items in Tauranga?",
         answer:
           "Yes. We provide single-item moving for couches, beds, dining sets, and other oversized furniture.",
+      },
+      {
+        question: "Do you move between Hamilton and Tauranga?",
+        answer:
+          "Yes. Hamilton to Tauranga and Tauranga to Hamilton moves are close to our Waikato base, and we plan them as one direct trip.",
+      },
+      {
+        question: "Can you move us from Auckland to Tauranga?",
+        answer:
+          "Yes. Send us both addresses and a rough list of items, and we will confirm the truck, crew and timing in your quote.",
       },
     ],
   },
@@ -1002,6 +1137,282 @@ const blogEntries: SeoBlog[] = [
         question: "Do you service Ngaruawahia?",
         answer:
           "Yes. We move households and furniture in and out of Ngaruawahia, including trips to Hamilton, Huntly and Auckland.",
+      },
+      {
+        question: "Do you move more than just houses?",
+        answer:
+          "Yes. We also handle single large items, furniture, offices and warehouses, as well as longer intercity moves.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "matamata-movers-and-removalists",
+    date: "2026-12-16",
+    keyword: "Matamata movers",
+    keywords: [
+      "Matamata removalists",
+      "Matamata furniture movers",
+      "furniture removals Matamata",
+      "furniture relocation Matamata",
+      "moving company Matamata",
+      "business relocation Matamata",
+    ],
+    city: "Matamata",
+    image: "/house_relocation.jpeg",
+    imageAlt: "Movers carrying furniture during a house move in Matamata",
+    title: "Matamata Movers & Removalists: House, Furniture and Business Moves",
+    metaTitle: "Matamata Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Matamata movers and removalists. House, furniture, farm and business moves around Matamata, Hamilton and Tauranga. Clear pricing and a free quote.",
+    description:
+      "Looking for Matamata movers and removalists? Move Mate handles house, furniture, single-item and business moves in and out of Matamata.",
+    intro:
+      "Matamata sits at the foot of the Kaimai Range, between Hamilton, Morrinsville and Tauranga, so moves here go in every direction: across town, out to a farm or lifestyle block, over the hill to the Bay of Plenty or up to Hamilton and Auckland. We plan each one around access, distance and what is being moved, and keep the price clear from the start.",
+    sections: [
+      {
+        heading: "House and furniture removals in Matamata",
+        paragraphs: [
+          "Many Matamata moves involve rural or lifestyle properties with long driveways, gravel and limited turning space for a truck. Tell us about access at both ends when you ask for a quote, and we will bring the right truck and plan where it can park for loading.",
+          "We wrap furniture in moving blankets, use a tail lift and hand trolleys for heavy items like fridges and washing machines, and strap each section of the load so nothing moves on country roads.",
+        ],
+      },
+      {
+        heading: "Business and office relocation in Matamata",
+        paragraphs: [
+          "We also move small offices, shops and workshops around Matamata. We can work early, late or on weekends so your business is closed for as little time as possible, and label furniture and boxes by room so setup at the new site is quick.",
+        ],
+      },
+      {
+        heading: "Moving between Matamata, Hamilton and Tauranga",
+        paragraphs: [
+          "Matamata is close to both Hamilton and Tauranga, and we quote moves in either direction as one direct trip. Our base in Te Kauwhata is in the Waikato, so Waikato and Bay of Plenty moves are our everyday work.",
+        ],
+      },
+    ],
+    jobLinks: [
+      {
+        href: "/blog/3-bedroom-house-movers-hamilton/",
+        title: "3 bedroom house move in Hamilton",
+        summary: "Two movers, one truck, about four hours: how we load and strap a house.",
+      },
+      {
+        href: "/blog/4-bedroom-house-move-mokau-to-waikura-valley/",
+        title: "4 bedroom rural move, Mokau to Waikura Valley",
+        summary: "A country-road house move, loaded in heavy rain.",
+      },
+    ],
+    planningTitle: "How we plan Matamata moves",
+    planningPoints: [
+      "A quick inventory and a check of driveways, gravel access and parking at rural, lifestyle and town properties before we quote.",
+      "Moving blankets, straps and a tail lift for heavy furniture and appliances.",
+      "Start times that work around settlement dates, farm work and business hours.",
+    ],
+    checklistTitle: "Matamata move preparation list",
+    checklistItems: [
+      "Confirm truck access at both addresses, including gates, gravel driveways and turning space.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Matamata?",
+        answer:
+          "Yes. We move households, furniture and businesses in and out of Matamata, including moves to Hamilton, Tauranga and Auckland.",
+      },
+      {
+        question: "Can you move us from a farm or lifestyle block?",
+        answer:
+          "Yes. Tell us about the driveway, gates and parking when you ask for a quote and we will plan truck access before the day.",
+      },
+      {
+        question: "Do you do business relocations in Matamata?",
+        answer:
+          "Yes. We move office furniture, shop fittings and workshop contents, and can work outside business hours to limit downtime.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "te-awamutu-movers-and-removalists",
+    date: "2026-12-16",
+    keyword: "Te Awamutu movers",
+    keywords: [
+      "Te Awamutu removalists",
+      "Te Awamutu furniture movers",
+      "furniture removals Te Awamutu",
+      "furniture relocation Te Awamutu",
+      "business relocation Te Awamutu",
+      "Te Awamutu moving company",
+    ],
+    city: "Te Awamutu",
+    image: "/furniture_removalists.jpeg",
+    imageAlt: "Furniture removalists loading a truck for a move in Te Awamutu",
+    title: "Te Awamutu Movers & Removalists: House, Furniture and Business Moves",
+    metaTitle: "Te Awamutu Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Te Awamutu movers and removalists. House, furniture, single-item and business moves to Hamilton and beyond. Clear pricing and a free quote.",
+    description:
+      "Looking for Te Awamutu movers and removalists? Move Mate handles house, furniture, single-item and business moves in and out of Te Awamutu.",
+    intro:
+      "Te Awamutu is a short drive south of Hamilton, and moves here range from town houses and rural properties to shops and small offices. We plan the access, the loading order and the timing for each job, and keep the price clear from the start.",
+    sections: [
+      {
+        heading: "Furniture removals in Te Awamutu",
+        paragraphs: [
+          "Whether you are moving across town, out to a lifestyle block or up to Hamilton, we bring a truck with a tail lift, moving blankets, straps and hand trolleys. Heavy items like fridge freezers and washing machines go up on the tail lift, and furniture is wrapped and strapped so it arrives in the condition it left.",
+        ],
+      },
+      {
+        heading: "Business relocation in Te Awamutu",
+        paragraphs: [
+          "We move office furniture, shop contents and workshop gear for Te Awamutu businesses. Moves can be done early, late or on weekends, and we label everything by room so setup at the new site is quick.",
+        ],
+      },
+      {
+        heading: "Moving further afield",
+        paragraphs: [
+          "From Te Awamutu we quote moves north to Hamilton and Auckland, east to Cambridge and Tauranga, and west towards the coast. We have moved Hamilton households out to Kāwhia via Pirongia, so the roads west of Te Awamutu are familiar to us.",
+        ],
+      },
+    ],
+    jobLinks: [
+      {
+        href: "/blog/hamilton-to-kawhia-movers/",
+        title: "Hamilton to Kāwhia move",
+        summary: "An 81 km run west via Pirongia and Ōpārau, with the route and photos.",
+      },
+      {
+        href: "/blog/3-bedroom-house-movers-hamilton/",
+        title: "3 bedroom house move in Hamilton",
+        summary: "Two movers, one truck, about four hours: how we load and strap a house.",
+      },
+    ],
+    planningTitle: "How we plan Te Awamutu moves",
+    planningPoints: [
+      "A quick inventory and a check of access, driveways and parking at both addresses before we quote.",
+      "Moving blankets, straps and a tail lift for heavy furniture and appliances.",
+      "Flexible start times that work around settlement dates, work and business hours.",
+    ],
+    checklistTitle: "Te Awamutu move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including rural or gravel driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Te Awamutu?",
+        answer:
+          "Yes. We move households, furniture and businesses in and out of Te Awamutu, including moves to Hamilton, Cambridge and Auckland.",
+      },
+      {
+        question: "Do you do business relocations in Te Awamutu?",
+        answer:
+          "Yes. We move office furniture, shop contents and workshop gear, and can work outside business hours to limit downtime.",
+      },
+      {
+        question: "Can you move a single item?",
+        answer:
+          "Yes. We collect and deliver single large items like couches, beds, fridges and Marketplace or Trade Me purchases.",
+      },
+      {
+        question: "How do I get a price?",
+        answer:
+          "Call us, email us or use the quote form with your pick-up and drop-off locations and a rough list of items, and we will reply with a clear price.",
+      },
+    ],
+  },
+  {
+    slug: "cambridge-movers-and-removalists",
+    date: "2026-12-16",
+    keyword: "Cambridge movers",
+    keywords: [
+      "Cambridge removalists",
+      "Cambridge furniture movers",
+      "furniture relocation Cambridge",
+      "office movers Cambridge",
+      "Cambridge moving company",
+      "Cambridge NZ movers",
+    ],
+    city: "Cambridge",
+    image: "/intercity_relocation.jpeg",
+    imageAlt: "Moving truck on the road for a move in Cambridge, Waikato",
+    title: "Cambridge Movers & Removalists: House, Furniture and Office Moves in the Waikato",
+    metaTitle: "Cambridge Movers & Removalists | Free Quote - Move Mate",
+    metaDescription:
+      "Cambridge (Waikato) movers and removalists. House, furniture and office moves to Hamilton, Tauranga and Taupo. Clear pricing and a free quote.",
+    description:
+      "Looking for movers and removalists in Cambridge, Waikato? Move Mate handles house, furniture, single-item and office moves in and out of Cambridge.",
+    intro:
+      "Cambridge sits on State Highway 1 just south-east of Hamilton, and our trucks pass through it on moves heading south to Tirau, Tokoroa and Taupo. We move homes, furniture and offices in and out of Cambridge, plan access and timing for each job, and keep the price clear from the start.",
+    sections: [
+      {
+        heading: "House and furniture removals in Cambridge",
+        paragraphs: [
+          "Cambridge moves include town houses, new subdivisions and lifestyle properties out towards Karapiro and Maungatautari. We bring a truck with a tail lift, moving blankets, straps and hand trolleys, wrap furniture before it goes on the truck, and strap each section of the load so it travels safely.",
+        ],
+      },
+      {
+        heading: "Office movers in Cambridge",
+        paragraphs: [
+          "We move small offices, clinics and shops around Cambridge and between Cambridge and Hamilton. We can work after hours or on weekends, and label desks, chairs and boxes by room so your team can get straight back to work.",
+        ],
+      },
+      {
+        heading: "Moving between Cambridge, Hamilton, Tauranga and Taupo",
+        paragraphs: [
+          "On a recent Hamilton to Taupo house move, our two-person crew drove the load south through Cambridge, Tirau and Tokoroa. We quote Cambridge moves in any direction, including Hamilton, Tauranga, Taupo and Auckland.",
+        ],
+      },
+    ],
+    jobLinks: [
+      {
+        href: "/blog/hamilton-to-taupo-movers/",
+        title: "Hamilton to Taupo house move",
+        summary: "A household driven south via Cambridge, Tirau and Tokoroa.",
+      },
+      {
+        href: "/blog/3-bedroom-house-movers-hamilton/",
+        title: "3 bedroom house move in Hamilton",
+        summary: "Two movers, one truck, about four hours: how we load and strap a house.",
+      },
+    ],
+    planningTitle: "How we plan Cambridge moves",
+    planningPoints: [
+      "A quick inventory and a check of access, driveways and parking at both addresses before we quote.",
+      "Moving blankets, straps and a tail lift for heavy furniture and appliances.",
+      "Flexible start times that work around settlement dates, work and business hours.",
+    ],
+    checklistTitle: "Cambridge move preparation list",
+    checklistItems: [
+      "Confirm truck access and parking at both addresses, including new-subdivision streets and lifestyle-block driveways.",
+      "Pack and label boxes by room, and keep essentials in a first-night box.",
+      "Disconnect and drain appliances like washing machines and fridges before pickup.",
+    ],
+    faq: [
+      {
+        question: "Do you service Cambridge?",
+        answer:
+          "Yes. We move households, furniture and offices in and out of Cambridge, including moves to Hamilton, Tauranga, Taupo and Auckland.",
+      },
+      {
+        question: "Do you move offices in Cambridge?",
+        answer:
+          "Yes. We move desks, chairs, filing and office equipment, and can work after hours or on weekends to limit downtime.",
+      },
+      {
+        question: "Can you move a single item?",
+        answer:
+          "Yes. We collect and deliver single large items like couches, beds, fridges and Marketplace or Trade Me purchases.",
       },
       {
         question: "Do you move more than just houses?",

@@ -11,6 +11,15 @@ export type ServiceDetail = {
   idealFor: string[];
   howItWorks: string[];
   faq: Array<{ question: string; answer: string }>;
+  /** Search-result title (60 characters or fewer, used as-is) and description (155 or fewer). */
+  metaTitle: string;
+  metaDescription: string;
+  /** Longer body content shown after the intro. */
+  sections: Array<{ heading: string; paragraphs: string[] }>;
+  /** Real jobs that show this service (articles or Our Work posts). */
+  jobLinks?: Array<{ href: string; title: string; summary: string }>;
+  /** Date of the last real edit (YYYY-MM-DD), for the sitemap. */
+  updated?: string;
 };
 
 export const serviceDetails: ServiceDetail[] = [
@@ -18,6 +27,30 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "house-relocation",
     title: "House Relocation",
     seoTitle: "House Movers in Waikato, Auckland & Bay of Plenty",
+    updated: "2026-12-16",
+    metaTitle: "House Movers Waikato, Auckland & Bay of Plenty | Move Mate",
+    metaDescription:
+      "House movers from Te Kauwhata for Waikato, Hamilton, Auckland and Bay of Plenty. Wrapping, loading, transport and unloading. Free quote.",
+    sections: [
+      {
+        heading: "What a house move with us looks like",
+        paragraphs: [
+          "We arrive with a truck with a tail lift, moving blankets, ratchet straps, a roller track and hand trolleys. Furniture is wrapped before it leaves the house, heavy appliances go up on the tail lift, and each section of the load is strapped to the truck rails so nothing shifts on the road.",
+          "On a recent 3 bedroom house move in Hamilton, two movers and one truck had the job done in about four hours. Bigger homes and longer distances take more time, and we confirm the crew and timing in your quote.",
+        ],
+      },
+      {
+        heading: "Local, rural and intercity house moves",
+        paragraphs: [
+          "We move flats, townhouses and family homes around Te Kauwhata, Huntly, Hamilton and the wider Waikato, and to and from Auckland and the Bay of Plenty. We also handle rural moves on country roads, such as a 4 bedroom house we moved from Mokau to Waikura Valley in heavy rain.",
+        ],
+      },
+    ],
+    jobLinks: [
+      { href: "/blog/3-bedroom-house-movers-hamilton/", title: "3 bedroom house move in Hamilton", summary: "Two movers, one truck, about four hours." },
+      { href: "/blog/4-bedroom-house-move-mokau-to-waikura-valley/", title: "4 bedroom house move, Mokau to Waikura Valley", summary: "A rural house move loaded in heavy rain." },
+      { href: "/our-work/auckland-to-huntly-3-bedroom-move-wrapped-furniture-strapped/", title: "3 bedroom move, Auckland to Huntly", summary: "Furniture shrink-wrapped, blanketed and strapped for the drive." },
+    ],
     description:
       "Careful house movers from Te Kauwhata serving Waikato, Auckland and Bay of Plenty. Packing help, loading, transport and unloading for homes of every size. Get a free quote.",
     image: "/house_relocation.jpeg",
@@ -63,6 +96,25 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "office-relocation",
     title: "Office Relocation",
     seoTitle: "Office Movers in Waikato & Auckland",
+    updated: "2026-12-16",
+    metaTitle: "Office Movers & Office Relocation in Waikato | Move Mate",
+    metaDescription:
+      "Office movers for Waikato, Hamilton, Cambridge and Auckland businesses. Desks, equipment and filing moved after hours to limit downtime.",
+    sections: [
+      {
+        heading: "How we move an office",
+        paragraphs: [
+          "Before the day we agree a simple labelling system with you, usually by room or desk number, so every chair, desk and box goes straight to the right place at the new site. We wrap furniture in moving blankets, move screens and computers carefully, and take apart and rebuild workstations where needed.",
+          "We can move you in the evening or over a weekend so your team loses as little working time as possible.",
+        ],
+      },
+      {
+        heading: "Where we move offices",
+        paragraphs: [
+          "We are based in Te Kauwhata and move offices, clinics, studios and shops around Hamilton, Huntly, Cambridge, Te Awamutu, Matamata and the wider Waikato, and to and from Auckland and Tauranga.",
+        ],
+      },
+    ],
     description:
       "Organised office relocation for Waikato and Auckland businesses. Desks, equipment, filing and furniture moved with minimal downtime. Request a quote from Move Mate Relocations.",
     image: "/office_relocation.jpeg",
@@ -103,6 +155,19 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "warehouse-relocation",
     title: "Warehouse Relocation",
     seoTitle: "Warehouse Relocation & Stock Movers in Waikato",
+    updated: "2026-12-16",
+    metaTitle: "Warehouse Relocation & Stock Movers in Waikato | Move Mate",
+    metaDescription:
+      "Warehouse relocation for stock, shelving contents and equipment in Waikato, Auckland and Bay of Plenty. Staged moves that keep you trading.",
+    sections: [
+      {
+        heading: "Planning a warehouse move",
+        paragraphs: [
+          "A warehouse move goes best when it is planned in stages. We look at the volume of stock, access at both sites and your trading hours, then agree an order of work so the stock you need most is moved last and unpacked first.",
+          "Our truck has a tail lift, and we bring straps, blankets and trolleys to load boxed stock, shelving contents and equipment safely.",
+        ],
+      },
+    ],
     description:
       "Warehouse relocation for stock, racking contents and equipment around Waikato, Auckland and Bay of Plenty. Planned, efficient moves from Move Mate Relocations.",
     image: "/warehouse_relocation.jpeg",
@@ -142,6 +207,31 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "intercity-relocation",
     title: "Intercity Relocation",
     seoTitle: "Intercity Movers New Zealand | Hamilton, Auckland, Tauranga",
+    updated: "2026-12-16",
+    metaTitle: "Intercity Movers NZ: Hamilton, Auckland, Tauranga",
+    metaDescription:
+      "Intercity movers for Hamilton, Auckland, Tauranga, Taupo and across the North Island. One direct trip, loads strapped and wrapped. Free quote.",
+    sections: [
+      {
+        heading: "Intercity routes we have driven",
+        paragraphs: [
+          "Recent intercity jobs include a Hamilton household moved south to Taupo via Cambridge, Tirau and Tokoroa, a Hamilton to Kāwhia move of about 81 km out to the west coast, a Rototuna, Hamilton to Dairy Flat, Auckland move, and a 3 bedroom house from Auckland to Huntly.",
+          "We also quote Hamilton to Tauranga, Auckland to Tauranga and other North Island routes. Send us both addresses and we will confirm the timing.",
+        ],
+      },
+      {
+        heading: "How we protect a load over a long distance",
+        paragraphs: [
+          "The heaviest furniture and appliances are loaded first, gaps are filled with boxes, and each section is strapped to the truck rails. Furniture is wrapped in blankets or shrink-wrap so it arrives in the same condition it left.",
+        ],
+      },
+    ],
+    jobLinks: [
+      { href: "/blog/hamilton-to-taupo-movers/", title: "Hamilton to Taupo", summary: "A household driven south via Cambridge, Tirau and Tokoroa." },
+      { href: "/blog/hamilton-to-kawhia-movers/", title: "Hamilton to Kāwhia", summary: "An 81 km run out to the west-coast harbour." },
+      { href: "/our-work/rototuna-hamilton-to-dairy-flat-auckland-truck-parked-at-property/", title: "Rototuna, Hamilton to Dairy Flat, Auckland", summary: "Appliances and outdoor furniture moved north." },
+      { href: "/our-work/auckland-to-huntly-3-bedroom-move-wrapped-furniture-strapped/", title: "Auckland to Huntly 3 bedroom move", summary: "Shrink-wrapped and strapped for the drive south." },
+    ],
     description:
       "Intercity movers for Hamilton, Auckland, Tauranga and across New Zealand. Safe long-distance transport for homes, offices and single items. Get a Move Mate quote.",
     image: "/intercity_relocation.jpeg",
@@ -181,6 +271,19 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "single-item-movers",
     title: "Single Item Movers",
     seoTitle: "Single Item Movers in Waikato, Auckland & Bay of Plenty",
+    updated: "2026-12-16",
+    metaTitle: "Single Item Movers in Waikato & Auckland | Move Mate",
+    metaDescription:
+      "Single item movers for couches, beds, fridges, pianos and Marketplace or Trade Me buys around Waikato, Hamilton and Auckland. Quick quotes.",
+    sections: [
+      {
+        heading: "One item, moved properly",
+        paragraphs: [
+          "A single heavy item still needs the right gear. We bring a truck with a tail lift, moving blankets, straps and hand trolleys, so a fridge, washing machine or couch is lifted, wrapped and strapped in rather than squeezed into a trailer.",
+          "Tell us what the item is, roughly how big or heavy it is, and the access at both ends (stairs, narrow doors, long driveways), and we will quote it.",
+        ],
+      },
+    ],
     description:
       "Need one item moved? Single item movers for pianos, couches, fridges and more around Waikato, Auckland and Bay of Plenty. Quick quotes from Move Mate Relocations.",
     image: "/single_item_movers.jpeg",
@@ -220,6 +323,24 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "furniture-removalists",
     title: "Furniture Removalists",
     seoTitle: "Furniture Removalists & Movers in Hamilton, Auckland, Tauranga",
+    updated: "2026-12-16",
+    metaTitle: "Furniture Removalists Hamilton, Auckland, Tauranga",
+    metaDescription:
+      "Furniture removalists for Hamilton, Huntly, Auckland, Tauranga and the Waikato. Furniture wrapped, strapped and placed where you want it.",
+    sections: [
+      {
+        heading: "How we protect your furniture",
+        paragraphs: [
+          "Timber and upholstered pieces are wrapped in moving blankets or shrink-wrap before they leave the house. Big pieces like dressers and wardrobes are loaded first and strapped to the truck rails, with couches, chairs and boxes secured behind them so nothing moves on the road.",
+          "We take apart beds, tables and wardrobes where needed and put them back together at the new address.",
+        ],
+      },
+    ],
+    jobLinks: [
+      { href: "/our-work/auckland-to-huntly-3-bedroom-move-wrapped-dresser-secured/", title: "Wrapped dresser, Auckland to Huntly", summary: "Big pieces wrapped and loaded first, couch and chairs behind." },
+      { href: "/our-work/rototuna-hamilton-to-dairy-flat-auckland-wicker-outdoor-furniture-loaded/", title: "Outdoor furniture, Hamilton to Dairy Flat", summary: "A wicker outdoor lounge set strapped to the load rails." },
+      { href: "/blog/3-bedroom-house-movers-hamilton/", title: "3 bedroom house move in Hamilton", summary: "Furniture blanketed and strapped by a two-person crew." },
+    ],
     description:
       "Furniture removalists for Hamilton, Huntly, Auckland, Tauranga and Waikato. Bulky furniture and individual pieces moved with care. Request a Move Mate Relocations quote.",
     image: "/furniture_removalists.jpeg",

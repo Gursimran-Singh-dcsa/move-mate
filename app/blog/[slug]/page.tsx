@@ -88,16 +88,18 @@ export default async function SeoBlogDetailPage(
   const relatedBlogs = seoBlogs.filter((item) => item.slug !== blog.slug);
 
   const bp = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const jsonLd = {
+  const pageUrl = `${SITE_URL}${bp}${blogPath(blog.slug)}`;
+  const jsonLd = [{
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: blog.title,
     description: blog.description,
     datePublished: blog.date,
+    dateModified: blog.updated ?? blog.date,
     image: [blog.ogImage ?? blog.image, blog.image, ...(blog.gallery?.map((g) => g.src) ?? [])].map(
       (src) => `${SITE_URL}${bp}${src}`,
     ),
-    mainEntityOfPage: `${SITE_URL}${bp}${blogPath(blog.slug)}`,
+    mainEntityOfPage: pageUrl,
     author: { "@type": "Organization", name: "Move Mate Relocations NZ" },
     publisher: {
       "@type": "Organization",
@@ -105,7 +107,25 @@ export default async function SeoBlogDetailPage(
       telephone: "+64278555700",
       email: "info@movematerelocations.co.nz",
     },
-  };
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: blog.faq.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}${bp}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}${bp}/blog/` },
+      { "@type": "ListItem", position: 3, name: blog.title, item: pageUrl },
+    ],
+  }];
 
   return (
     <main className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
@@ -198,6 +218,31 @@ export default async function SeoBlogDetailPage(
               </figure>
             ))}
           </div>
+        )}
+
+        {blog.jobLinks && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-extrabold tracking-tight">
+              {blog.city === "Hamilton"
+                ? "Real Hamilton jobs we have done"
+                : "See our recent jobs"}
+            </h2>
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {blog.jobLinks.map((job) => (
+                <li key={job.href}>
+                  <Link
+                    href={job.href}
+                    className="block h-full rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-primary"
+                  >
+                    <span className="font-bold text-primary">{job.title} →</span>
+                    <span className="mt-1 block text-sm leading-6 text-gray-700">
+                      {job.summary}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         <section className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
