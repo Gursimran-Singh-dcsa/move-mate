@@ -1,5 +1,7 @@
 "use client";
 
+import { formErrorEvent, isValidNzPhone } from "@/utils/forms";
+import { quoteFormSubmit } from "@/utils/triggers";
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
 
@@ -172,14 +174,7 @@ const Quote = () => {
     message: string;
   } | null>(null);
 
-  const validatePhone = (phone: string) => {
-    const cleanedPhone = phone.replace(/[\s()-]/g, "");
-
-    // NZ phone:
-    // 0212345678
-    // +64212345678
-    return /^(?:02\d{7,9}|\+642\d{7,9})$/.test(cleanedPhone);
-  };
+  const validatePhone = isValidNzPhone;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -200,6 +195,7 @@ const Quote = () => {
         type: "error",
         message: "Please enter your full name.",
       });
+      formErrorEvent("homepage_quote_form", "name");
       return;
     }
 
@@ -211,6 +207,7 @@ const Quote = () => {
         type: "error",
         message: "Please enter a valid email address.",
       });
+      formErrorEvent("homepage_quote_form", "email");
       return;
     }
 
@@ -219,8 +216,9 @@ const Quote = () => {
       setResult({
         type: "error",
         message:
-          "Please enter a valid New Zealand phone number, e.g. +64212345678.",
+          "Please enter a valid New Zealand phone number, e.g. 021 234 5678 or 07 826 1234.",
       });
+      formErrorEvent("homepage_quote_form", "phone");
       return;
     }
 
@@ -230,6 +228,7 @@ const Quote = () => {
         type: "error",
         message: "Please provide a few details about your moving requirements.",
       });
+      formErrorEvent("homepage_quote_form", "message");
       return;
     }
 
@@ -241,6 +240,7 @@ const Quote = () => {
         type: "error",
         message: "Please agree to our Privacy Policy and Terms and Conditions.",
       });
+      formErrorEvent("homepage_quote_form", "consent");
       return;
     }
 
@@ -266,6 +266,7 @@ const Quote = () => {
           message:
             "Thank you! Your request has been submitted successfully. Our team will get in touch with you shortly.",
         });
+        quoteFormSubmit("homepage_quote_form");
 
         form.reset();
       } else {
@@ -273,6 +274,7 @@ const Quote = () => {
           type: "error",
           message: "Sorry, we couldn't submit your request. Please try again.",
         });
+        formErrorEvent("homepage_quote_form", "submit_failed");
       }
     } catch (error) {
       console.error("Quote form error:", error);
@@ -282,6 +284,7 @@ const Quote = () => {
         message:
           "Something went wrong while submitting the form. Please try again or contact us directly.",
       });
+      formErrorEvent("homepage_quote_form", "network_error");
     } finally {
       setIsSubmitting(false);
     }
@@ -295,7 +298,7 @@ const Quote = () => {
         Fill out the form and our team will provide you with a personalized
         quote for your requirements.
       </p>
-      <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+      <form id="homepage_quote_form" name="homepage_quote_form" className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
         {/* Name */}
         <input
           name="name"
@@ -327,7 +330,6 @@ const Quote = () => {
           required
           inputMode="tel"
           autoComplete="tel"
-          pattern="^(?:\+64[\s-]?2\d[\s-]?\d{3}[\s-]?\d{4}|02\d{7,9})$"
           title="Enter a valid New Zealand phone number"
           className="rounded border border-gray-300 p-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
         />

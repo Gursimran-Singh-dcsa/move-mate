@@ -5,9 +5,11 @@ export const phoneNumberClickEvent = (position: string) => {
     position,
   });
 };
-export const quoteFormSubmit = () => {
+export const quoteFormSubmit = (
+  formName: "quote_form" | "homepage_quote_form" = "quote_form",
+) => {
   triggerEvent("quote_form_submit", {
-    form_name: "quote_form",
+    form_name: formName,
   });
 };
 

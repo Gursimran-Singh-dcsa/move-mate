@@ -1,5 +1,6 @@
 "use client";
 
+import { formErrorEvent, isValidNzPhone } from "@/utils/forms";
 import { quoteFormSubmit } from "@/utils/triggers";
 import Link from "next/link";
 import { FormEvent, useMemo, useState } from "react";
@@ -21,11 +22,7 @@ export const QuoteForm = () => {
     return localDate.toISOString().split("T")[0];
   }, []);
 
-  const validatePhone = (phone: string) => {
-    const cleanedPhone = phone.replace(/[\s()-]/g, "");
-
-    return /^(?:02\d{7,9}|\+642\d{7,9})$/.test(cleanedPhone);
-  };
+  const validatePhone = isValidNzPhone;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,6 +50,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please enter your full name.",
       });
+      formErrorEvent("quote_form", "name");
       return;
     }
 
@@ -66,6 +64,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please enter a valid email address.",
       });
+      formErrorEvent("quote_form", "email");
       return;
     }
 
@@ -76,8 +75,9 @@ export const QuoteForm = () => {
       setResult({
         type: "error",
         message:
-          "Please enter a valid New Zealand phone number, e.g. +64 21 234 5678.",
+          "Please enter a valid New Zealand phone number, e.g. 021 234 5678 or 07 826 1234.",
       });
+      formErrorEvent("quote_form", "phone");
       return;
     }
 
@@ -89,6 +89,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please select what you are moving.",
       });
+      formErrorEvent("quote_form", "service");
       return;
     }
 
@@ -100,6 +101,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please enter where you are moving from.",
       });
+      formErrorEvent("quote_form", "moving_from");
       return;
     }
 
@@ -111,6 +113,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please enter where you are moving to.",
       });
+      formErrorEvent("quote_form", "moving_to");
       return;
     }
 
@@ -122,6 +125,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please select today or a future moving date.",
       });
+      formErrorEvent("quote_form", "moving_date");
       return;
     }
 
@@ -134,6 +138,7 @@ export const QuoteForm = () => {
         message:
           "Please provide a few details about your move so we can help you better.",
       });
+      formErrorEvent("quote_form", "message");
       return;
     }
 
@@ -145,6 +150,7 @@ export const QuoteForm = () => {
         type: "error",
         message: "Please agree to our Privacy Policy and Terms and Conditions.",
       });
+      formErrorEvent("quote_form", "consent");
       return;
     }
 
@@ -176,6 +182,7 @@ export const QuoteForm = () => {
           type: "error",
           message: "Sorry, we couldn't submit your request. Please try again.",
         });
+        formErrorEvent("quote_form", "submit_failed");
       }
     } catch (error) {
       console.error("Quote request error:", error);
@@ -185,6 +192,7 @@ export const QuoteForm = () => {
         message:
           "Something went wrong while submitting your request. Please try again or contact us directly.",
       });
+      formErrorEvent("quote_form", "network_error");
     } finally {
       setIsSubmitting(false);
     }
@@ -192,7 +200,7 @@ export const QuoteForm = () => {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form id="quote_form" name="quote_form" onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Name */}
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-semibold">
@@ -244,7 +252,6 @@ export const QuoteForm = () => {
               inputMode="tel"
               autoComplete="tel"
               placeholder="+64 21 234 5678"
-              pattern="^(?:\+64[\s-]?2\d[\s-]?\d{3}[\s-]?\d{4}|02\d{7,9})$"
               title="Enter a valid New Zealand phone number"
               className="h-12 w-full rounded-lg border border-gray-200 px-4 text-sm outline-none transition placeholder:text-gray-400 focus:border-primary focus:ring-2 focus:ring-primary/10"
             />

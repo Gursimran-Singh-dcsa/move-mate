@@ -1,5 +1,6 @@
 'use client';
 
+import { formErrorEvent, isValidNzPhone } from "@/utils/forms";
 import { FormEvent, useState, useMemo } from "react";
 import { getACallbackFormSubmit } from "@/utils/triggers";
 
@@ -19,16 +20,7 @@ export const GetACallback = () => {
     return localDate.toISOString().split("T")[0];
   }, []);
 
-  const validatePhone = (phone: string) => {
-    const cleanedPhone = phone.replace(/[\s()-]/g, "");
-
-    // NZ mobile numbers:
-    // 0212345678
-    // 0221234567
-    // +64212345678
-    // +64221234567
-    return /^(?:02\d{7,9}|\+642\d{7,9})$/.test(cleanedPhone);
-  };
+  const validatePhone = isValidNzPhone;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,6 +40,7 @@ export const GetACallback = () => {
         type: "error",
         message: "Please select a callback date.",
       });
+      formErrorEvent("callback_form", "date");
       return;
     }
 
@@ -56,6 +49,7 @@ export const GetACallback = () => {
         type: "error",
         message: "Please select today or a future date.",
       });
+      formErrorEvent("callback_form", "date");
       return;
     }
 
@@ -65,6 +59,7 @@ export const GetACallback = () => {
         type: "error",
         message: "Please select a convenient time.",
       });
+      formErrorEvent("callback_form", "time_slot");
       return;
     }
 
@@ -73,8 +68,9 @@ export const GetACallback = () => {
       setResult({
         type: "error",
         message:
-          "Please enter a valid New Zealand phone number, e.g. +64212345678.",
+          "Please enter a valid New Zealand phone number, e.g. 021 234 5678 or 07 826 1234.",
       });
+      formErrorEvent("callback_form", "phone");
       return;
     }
 
@@ -108,6 +104,7 @@ export const GetACallback = () => {
           type: "error",
           message: "Sorry, we couldn't submit your request. Please try again.",
         });
+        formErrorEvent("callback_form", "submit_failed");
       }
     } catch (error) {
       console.error("Callback request error:", error);
@@ -117,6 +114,7 @@ export const GetACallback = () => {
         message:
           "Something went wrong. Please try again or contact us directly.",
       });
+      formErrorEvent("callback_form", "network_error");
     } finally {
       setIsSubmitting(false);
     }
@@ -134,7 +132,7 @@ export const GetACallback = () => {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="w-full">
+      <form id="callback_form" name="callback_form" onSubmit={handleSubmit} className="w-full">
         <div className="flex flex-col items-center justify-center gap-4 px-2 lg:flex-row lg:flex-wrap">
           {/* Date */}
           <div className="w-full lg:w-[200px]">
@@ -226,7 +224,6 @@ export const GetACallback = () => {
               inputMode="tel"
               autoComplete="tel"
               placeholder="+64 21 234 5678"
-              pattern="^(?:\+64[\s-]?2\d[\s-]?\d{3}[\s-]?\d{4}|02\d{7,9})$"
               title="Enter a valid New Zealand phone number"
               className="h-[3rem] w-full rounded-md border border-gray-300 px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary"
               aria-label="Enter your phone number"
